@@ -2,12 +2,73 @@ type Channel = string;
 type Objective = string;
 type FunnelStage = string;
 type Severity = "Alta" | "Média" | "Baixa";
+export type CampaignType = "Always On" | "POA FW AON";
+
+export const campaignTypeOptions: CampaignType[] = [
+  "Always On",
+  "POA FW AON",
+];
+
+export const campaignCategoryOptions = [
+  "Causas",
+  "Entretenimento",
+  "Infantil",
+  "Gastronomia",
+  "Moda",
+  "Saúde",
+  "Interesses",
+  "Profissionais",
+] as const;
+
+const campaignCategoryDefinitions = campaignCategoryOptions.map((label) => ({
+  label,
+  normalized: label
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, ""),
+}));
+
+function normalizeCampaignToken(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
+export function getCampaignMeta(campaignName: string) {
+  const normalized = normalizeCampaignToken(campaignName);
+
+  let type: CampaignType | null = null;
+  if (normalized.includes("poafw")) {
+    type = "POA FW AON";
+  } else if (normalized.includes("alwayson")) {
+    type = "Always On";
+  }
+
+  const category =
+    campaignCategoryDefinitions.find((item) =>
+      normalized.includes(item.normalized),
+    )?.label ?? campaignName;
+
+  return {
+    type,
+    category,
+    label: type ? `${type} > ${category}` : category,
+  };
+}
+
+export function formatCampaignLabel(campaignName: string) {
+  return getCampaignMeta(campaignName).label;
+}
 
 export type CampaignRecord = {
   date: string;
   channel: Channel;
   campaignName: string;
   adSetName: string;
+  adName: string;
   creativePreviewUrl: string;
   creativeImageUrl: string;
   objective: Objective;
@@ -159,9 +220,8 @@ export type DashboardState = {
   >;
   timeSeries: {
     label: string;
-    spend: number;
-    conversions: number;
-    roas: number;
+    impressions: number;
+    reach: number;
     clicks: number;
     cpm: number;
   }[];
@@ -501,9 +561,8 @@ function buildTimeSeries(records: CampaignRecord[]) {
     const totals = aggregate(entries);
     return {
       label: formatLabel(parseDate(date)),
-      spend: round(totals.spend),
-      conversions: round(totals.clicks),
-      roas: round(totals.cpm),
+      impressions: round(totals.impressions),
+      reach: round(totals.reach),
       clicks: round(totals.clicks),
       cpm: round(totals.cpm),
     };
@@ -561,8 +620,7 @@ function buildCampaignRanking(records: CampaignRecord[]) {
       };
     })
     .filter((campaign) => campaign.spend > 0)
-    .sort((left, right) => right.clicks - left.clicks || right.ctr - left.ctr)
-    .slice(0, 8);
+    .sort((left, right) => right.clicks - left.clicks || right.ctr - left.ctr);
 }
 
 function buildAdSetAnalysis(records: CampaignRecord[]): AdSetAnalysisState {
@@ -807,9 +865,10 @@ function buildInsights(
 
   const topCampaign = buildCampaignRanking(currentRecords)[0];
   if (topCampaign) {
+    const topCampaignLabel = formatCampaignLabel(topCampaign.campaignName);
     insights.push({
       id: "top-campaign",
-      title: `${topCampaign.campaignName} lidera o volume`,
+      title: `${topCampaignLabel} lidera o volume`,
       severity: "Baixa",
       type: "Volume",
       summary:
@@ -817,7 +876,7 @@ function buildInsights(
       evidence: `${round(topCampaign.clicks)} cliques, CTR ${topCampaign.ctr}% e CPM ${topCampaign.cpm}.`,
       recommendation:
         "Usar essa campanha como referência para expansão de criativos e replicação de estrutura.",
-      affectedScope: topCampaign.campaignName,
+      affectedScope: topCampaignLabel,
     });
   }
 

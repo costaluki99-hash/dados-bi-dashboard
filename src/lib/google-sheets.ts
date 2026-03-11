@@ -70,6 +70,7 @@ function parseAdName(adName: string) {
     audienceType: titleCase(audienceToken),
     campaignName: titleCase(campaignTokens.join(" ")) || titleCase(adName),
     adSetName: titleCase(adSetTokens.join(" ")) || titleCase(adName),
+    adName: adName,
   };
 }
 

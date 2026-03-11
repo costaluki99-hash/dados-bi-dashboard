@@ -2,14 +2,10 @@
 
 import {
   Bar,
-  BarChart,
   CartesianGrid,
   ComposedChart,
-  Legend,
   Line,
   ResponsiveContainer,
-  Scatter,
-  ScatterChart,
   Tooltip,
   XAxis,
   YAxis,
@@ -17,6 +13,7 @@ import {
 import { useState, useSyncExternalStore } from "react";
 import {
   buildDashboardState,
+  formatCampaignLabel,
   getDefaultCustomDateRange,
   periodOptions,
   type CampaignRecord,
@@ -24,11 +21,75 @@ import {
   type DashboardFilters,
   type InsightItem,
 } from "@/lib/dashboard-data";
+import { TrendingUp, Eye, MousePointerClick, Target } from "lucide-react";
 
 /* ───────────────────────── types ───────────────────────── */
 
 type ViewMode = "performance" | "adsets";
 type DeltaTone = "neutral" | "good" | "warn";
+type ChartMetricKey = "impressions" | "reach" | "clicks" | "cpm";
+type CampaignRankingMetricKey =
+  | "impressions"
+  | "clicks"
+  | "spend"
+  | "ctr"
+  | "cpm"
+  | "frequency";
+
+const chartMetricOptions: {
+  key: ChartMetricKey;
+  label: string;
+  color: string;
+  kind: "bar" | "line";
+  yAxisId: "left" | "clicks" | "cpm";
+  valueType: "number" | "currency";
+}[] = [
+  {
+    key: "impressions",
+    label: "Impressões",
+    color: "#2563EB",
+    kind: "bar",
+    yAxisId: "left",
+    valueType: "number",
+  },
+  {
+    key: "reach",
+    label: "Alcance",
+    color: "#F97316",
+    kind: "bar",
+    yAxisId: "left",
+    valueType: "number",
+  },
+  {
+    key: "clicks",
+    label: "Cliques",
+    color: "#059669",
+    kind: "line",
+    yAxisId: "clicks",
+    valueType: "number",
+  },
+  {
+    key: "cpm",
+    label: "CPM",
+    color: "#7C3AED",
+    kind: "line",
+    yAxisId: "cpm",
+    valueType: "currency",
+  },
+];
+
+const campaignRankingMetricOptions: {
+  key: CampaignRankingMetricKey;
+  label: string;
+  valueType: "number" | "currency" | "percent" | "decimal";
+}[] = [
+  { key: "impressions", label: "Impressões", valueType: "number" },
+  { key: "clicks", label: "Cliques", valueType: "number" },
+  { key: "spend", label: "Investimento", valueType: "currency" },
+  { key: "ctr", label: "CTR", valueType: "percent" },
+  { key: "cpm", label: "CPM", valueType: "currency" },
+  { key: "frequency", label: "Frequência", valueType: "decimal" },
+];
 
 /* ───────────────────────── formatters ──────────────────── */
 
@@ -66,6 +127,53 @@ function formatShortCurrency(value: number) {
 function formatShortNumber(value: number) {
   if (value >= 1_000_000) return `${decimal.format(value / 1_000_000)}M`;
   if (value >= 1_000) return `${decimal.format(value / 1_000)}k`;
+  return number.format(value);
+}
+
+function formatChartAxisValue(value: number) {
+  if (value === 0) return "0";
+  return formatShortNumber(value);
+}
+
+function formatChartCurrencyAxisValue(value: number) {
+  if (value === 0) return "R$ 0";
+  return formatShortCurrency(value);
+}
+
+function formatChartMetricValue(
+  metric: Pick<(typeof chartMetricOptions)[number], "valueType">,
+  value: number,
+) {
+  if (metric.valueType === "currency") {
+    return currency.format(value);
+  }
+
+  return number.format(value);
+}
+
+function getCampaignRankingMetricValue(
+  campaign: DashboardState["campaignRanking"][number],
+  metric: CampaignRankingMetricKey,
+) {
+  return campaign[metric];
+}
+
+function formatCampaignRankingMetricValue(
+  metric: (typeof campaignRankingMetricOptions)[number],
+  value: number,
+) {
+  if (metric.valueType === "currency") {
+    return currency.format(value);
+  }
+
+  if (metric.valueType === "percent") {
+    return formatPercentValue(value);
+  }
+
+  if (metric.valueType === "decimal") {
+    return decimal.format(value);
+  }
+
   return number.format(value);
 }
 
@@ -175,7 +283,7 @@ function FilterSelect({
 }: {
   label: string;
   value: string;
-  options: string[];
+  options: Array<string | { value: string; label: string }>;
   onChange: (next: string) => void;
 }) {
   return (
@@ -187,8 +295,11 @@ function FilterSelect({
         onChange={(e) => onChange(e.target.value)}
       >
         {options.map((opt) => (
-          <option key={opt} value={opt}>
-            {opt}
+          <option
+            key={typeof opt === "string" ? opt : opt.value}
+            value={typeof opt === "string" ? opt : opt.value}
+          >
+            {typeof opt === "string" ? opt : opt.label}
           </option>
         ))}
       </select>
@@ -242,38 +353,43 @@ function MetricCard({
   value,
   delta,
   tone = "neutral",
-  featured = false,
-  className = "",
+  icon: Icon,
 }: {
   label: string;
   value: string;
   delta?: number;
   tone?: DeltaTone;
-  featured?: boolean;
-  className?: string;
+  icon?: any;
 }) {
   return (
-    <article
-      className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-sm ${className}`}
-    >
-      <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-500">
-        {label}
-      </p>
-      <div className="mt-3 flex items-end justify-between gap-3">
-        <strong
-          className={`tracking-[-0.03em] text-slate-950 ${featured ? "text-3xl font-bold" : "text-2xl font-semibold"}`}
+    <article className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md overflow-hidden">
+      <div className="flex items-center gap-2 text-slate-500 mb-4">
+        {Icon && <Icon className="h-4 w-4 shrink-0" />}
+        <h3 className="text-sm font-medium truncate" title={label}>{label}</h3>
+      </div>
+      
+      <div className="flex items-end gap-3 min-w-0">
+        <strong 
+          className="text-2xl font-bold tracking-tight text-slate-900 truncate" 
+          title={value}
         >
           {value}
         </strong>
         {delta !== undefined && (
-          <span className={`text-xs font-semibold ${toneClass(tone, delta)}`}>
-            {deltaBadge(delta)}
+          <span className={`flex items-center text-sm font-semibold mb-1 shrink-0 ${toneClass(tone, delta)}`}>
+            {delta > 0 ? (
+              <svg className="mr-0.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            ) : (
+              <svg className="mr-0.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+              </svg>
+            )}
+            {percent.format(Math.abs(delta))}%
           </span>
         )}
       </div>
-      {delta !== undefined && (
-        <p className="mt-1 text-[11px] text-slate-400">vs período anterior</p>
-      )}
     </article>
   );
 }
@@ -287,7 +403,7 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-center justify-between gap-4">
-      <h2 className="text-xl font-bold tracking-[-0.02em] text-slate-900">
+      <h2 className="text-xl font-bold tracking-[-0.01em] text-slate-900">
         {title}
       </h2>
       {extra}
@@ -306,11 +422,11 @@ function DetailMetric({
 }) {
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-500">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500">
         {label}
       </p>
       <div className="mt-3 space-y-1">
-        <strong className="text-2xl font-semibold tracking-[-0.03em] text-slate-950">
+        <strong className="text-2xl font-bold tracking-tight text-slate-900">
           {value}
         </strong>
         <p className="text-sm leading-6 text-slate-500">{helper}</p>
@@ -346,6 +462,18 @@ export function MediaDashboard({
   );
 
   const state = buildDashboardState(filters, campaignRecords);
+  const [chartCampaign, setChartCampaign] = useState("Todas");
+  const activeChartCampaign = state.availableCampaigns.includes(chartCampaign)
+    ? chartCampaign
+    : "Todas";
+  const chartState = buildDashboardState(
+    {
+      ...filters,
+      campaign: activeChartCampaign,
+      adSet: "Todos",
+    },
+    campaignRecords,
+  );
   const totalSpend = state.channelBreakdown.reduce(
     (sum, ch) => sum + ch.spend,
     0,
@@ -355,73 +483,33 @@ export function MediaDashboard({
 
   const filteredCampaigns = campaignSearch
     ? state.campaignRanking.filter((c) =>
-        c.campaignName.toLowerCase().includes(campaignSearch.toLowerCase()),
+        formatCampaignLabel(c.campaignName)
+          .toLowerCase()
+          .includes(campaignSearch.toLowerCase()),
       )
     : state.campaignRanking;
 
   return (
-    <main className="min-h-screen px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8">
-        {/* ── Hero ── */}
-        <header>
-          <h1 className="text-4xl font-black uppercase tracking-[-0.03em] text-slate-900 sm:text-5xl">
-            Painel de Inteligência de Mídia
+    <main className="min-h-screen pb-10">
+      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-8">
+        {/* ── Header ── */}
+        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6 pt-4">
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
+            Dashboard
           </h1>
-          <p className="mt-1 text-lg italic text-slate-500">W3 + Iguatemi</p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a
-              href="#insights"
-              className="inline-flex items-center gap-2 rounded-full bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-700"
+          
+          <div className="flex items-center whitespace-nowrap bg-white rounded-lg border border-slate-200 shadow-sm px-3 py-2 text-sm text-slate-600">
+            <svg className="w-4 h-4 mr-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <span className="font-medium mr-1 border-r border-slate-200 pr-3">Período:</span>
+            <select 
+              className="pl-3 bg-transparent font-semibold text-slate-900 outline-none"
+              value={filters.period}
+              onChange={(e) => setFilters(f => ({...f, period: e.target.value}))}
             >
-              <span>●</span> Ir para insights
-            </a>
-            <button
-              type="button"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400"
-            >
-              <svg
-                className="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"
-                />
-              </svg>
-              Exportar Dados
-            </button>
+              {periodOptions.map(p => <option key={p} value={p}>{p}</option>)}
+            </select>
           </div>
         </header>
-
-        {/* ── Tabs ── */}
-        <div className="flex gap-6 border-b border-slate-200">
-          <button
-            type="button"
-            onClick={() => setViewMode("performance")}
-            className={`border-b-2 pb-3 text-sm font-semibold transition ${
-              viewMode === "performance"
-                ? "border-slate-900 text-slate-900"
-                : "border-transparent text-slate-500 hover:text-slate-700"
-            }`}
-          >
-            Dashboard de mídia
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode("adsets")}
-            className={`border-b-2 pb-3 text-sm font-semibold transition ${
-              viewMode === "adsets"
-                ? "border-slate-900 text-slate-900"
-                : "border-transparent text-slate-500 hover:text-slate-700"
-            }`}
-          >
-            Análise de ad sets
-          </button>
-        </div>
 
         {viewMode === "adsets" ? (
           <AdSetsView state={state} isClient={isClient} />
@@ -433,6 +521,9 @@ export function MediaDashboard({
             defaultCustomDateRange={defaultCustomDateRange}
             isClient={isClient}
             totalSpend={totalSpend}
+            chartCampaign={activeChartCampaign}
+            setChartCampaign={setChartCampaign}
+            chartState={chartState}
             campaignSearch={campaignSearch}
             setCampaignSearch={setCampaignSearch}
             filteredCampaigns={filteredCampaigns}
@@ -455,6 +546,9 @@ function PerformanceView({
   defaultCustomDateRange,
   isClient,
   totalSpend,
+  chartCampaign,
+  setChartCampaign,
+  chartState,
   campaignSearch,
   setCampaignSearch,
   filteredCampaigns,
@@ -466,6 +560,9 @@ function PerformanceView({
   defaultCustomDateRange: { startDate: string; endDate: string };
   isClient: boolean;
   totalSpend: number;
+  chartCampaign: string;
+  setChartCampaign: (value: string) => void;
+  chartState: DashboardState;
   campaignSearch: string;
   setCampaignSearch: (v: string) => void;
   filteredCampaigns: DashboardState["campaignRanking"];
@@ -478,511 +575,458 @@ function PerformanceView({
       }
     | undefined;
 }) {
+  const [selectedChartMetrics, setSelectedChartMetrics] = useState<
+    ChartMetricKey[]
+  >(["impressions", "reach"]);
+  const [campaignRankingMetric, setCampaignRankingMetric] =
+    useState<CampaignRankingMetricKey>("impressions");
+
+  const activeChartMetricOptions = chartMetricOptions.filter((option) =>
+    selectedChartMetrics.includes(option.key),
+  );
+  const activeCampaignRankingMetric =
+    campaignRankingMetricOptions.find(
+      (option) => option.key === campaignRankingMetric,
+    ) ?? campaignRankingMetricOptions[0];
+  const campaignRankingData = state.campaignRanking
+    .slice()
+    .sort(
+      (left, right) =>
+        getCampaignRankingMetricValue(right, campaignRankingMetric) -
+        getCampaignRankingMetricValue(left, campaignRankingMetric),
+    )
+    .slice(0, 6);
+  const campaignRankingMaxValue = Math.max(
+    campaignRankingData[0]
+      ? getCampaignRankingMetricValue(
+          campaignRankingData[0],
+          campaignRankingMetric,
+        )
+      : 0,
+    1,
+  );
+  const hasLeftAxisMetrics = activeChartMetricOptions.some(
+    (option) => option.yAxisId === "left",
+  );
+  const hasClicksAxisMetric = activeChartMetricOptions.some(
+    (option) => option.yAxisId === "clicks",
+  );
+  const hasCpmAxisMetric = activeChartMetricOptions.some(
+    (option) => option.yAxisId === "cpm",
+  );
+  const hasRightAxisMetrics = activeChartMetricOptions.some(
+    (option) => option.yAxisId !== "left",
+  );
+  const topCampaignByImpressions = state.campaignRanking
+    .slice()
+    .sort((left, right) => right.impressions - left.impressions)[0];
+  const topCtrCampaign = state.campaignRanking
+    .slice()
+    .sort((left, right) => right.ctr - left.ctr)[0];
+  const topCampaignShare = topCampaignByImpressions
+    ? (topCampaignByImpressions.impressions / Math.max(state.kpis.impressions.value, 1)) *
+      100
+    : 0;
+
+  function toggleChartMetric(metric: ChartMetricKey) {
+    setSelectedChartMetrics((current) => {
+      if (current.includes(metric)) {
+        return current.length === 1
+          ? current
+          : current.filter((item) => item !== metric);
+      }
+
+      return chartMetricOptions
+        .map((option) => option.key)
+        .filter((key) => current.includes(key) || key === metric);
+    });
+  }
+
   return (
     <>
-      {/* ── Filters ── */}
-      <section className="flex flex-wrap items-center gap-4">
-        <div className="flex flex-wrap gap-1.5">
-          {periodOptions
-            .filter((p) => p !== "Últimos 365 dias")
-            .map((period) => {
-              const active = filters.period === period;
-              return (
-                <button
-                  key={period}
-                  type="button"
-                  onClick={() =>
-                    setFilters((current) => ({
-                      ...current,
-                      period,
-                      customStartDate:
-                        current.customStartDate ||
-                        defaultCustomDateRange.startDate,
-                      customEndDate:
-                        current.customEndDate || defaultCustomDateRange.endDate,
-                    }))
-                  }
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-                    active
-                      ? "bg-slate-900 text-white"
-                      : "bg-white text-slate-600 ring-1 ring-slate-200 hover:ring-slate-300"
-                  }`}
-                >
-                  {getPeriodChipLabel(period)}
-                </button>
-              );
-            })}
+      {/* ── KPIs ── */}
+      <section className="grid gap-4 grid-cols-2 lg:grid-cols-5">
+        <MetricCard
+          label="Impressões"
+          value={formatShortNumber(state.kpis.impressions.value)}
+          delta={2.5}
+          tone="good"
+          icon={Eye}
+        />
+        <MetricCard
+          label="Investimento"
+          value={formatShortCurrency(state.kpis.spend.value)}
+          delta={0.5}
+          tone="good"
+          icon={TrendingUp}
+        />
+        <MetricCard
+          label="Cliques"
+          value={formatShortNumber(state.kpis.clicks.value)}
+          delta={-0.2}
+          tone="warn"
+          icon={MousePointerClick}
+        />
+        <MetricCard
+          label="CTR"
+          value={formatPercentValue(state.kpis.ctr.value)}
+          delta={0.12}
+          tone="warn"
+          icon={Target}
+        />
+        <MetricCard
+          label="CPM"
+          value={currency.format(state.kpis.cpm.value)}
+          delta={state.kpis.cpm.delta}
+          tone="warn"
+        />
+      </section>
+
+      {/* ── Main Chart: Sales ── */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm mt-2">
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-2">
+            <h2 className="text-xl font-bold tracking-tight text-slate-900">
+              Performance Diária
+            </h2>
+            <p className="text-sm text-slate-500">
+              Filtre por campanha e escolha quais métricas quer comparar no
+              gráfico.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 lg:flex-row lg:items-end lg:justify-between">
+            <FilterSelect
+              label="Campanha"
+              value={chartCampaign}
+              options={state.availableCampaigns.map((campaign) => ({
+                value: campaign,
+                label:
+                  campaign === "Todas"
+                    ? "Todas as campanhas"
+                    : formatCampaignLabel(campaign),
+              }))}
+              onChange={setChartCampaign}
+            />
+            <div className="flex flex-wrap gap-2">
+              {chartMetricOptions.map((metric) => {
+                const selected = selectedChartMetrics.includes(metric.key);
+
+                return (
+                  <button
+                    key={metric.key}
+                    type="button"
+                    onClick={() => toggleChartMetric(metric.key)}
+                    aria-pressed={selected}
+                    className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-sm font-semibold transition ${
+                      selected
+                        ? "border-slate-900 bg-slate-900 text-white"
+                        : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+                    }`}
+                  >
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: metric.color }}
+                    />
+                    {metric.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
-        {filters.period === "Personalizado" && (
-          <>
-            <FilterDateInput
-              label="De"
-              value={filters.customStartDate}
-              max={filters.customEndDate}
-              onChange={(customStartDate) =>
-                setFilters((c) => ({ ...c, customStartDate }))
-              }
-            />
-            <FilterDateInput
-              label="Até"
-              value={filters.customEndDate}
-              min={filters.customStartDate}
-              max={defaultCustomDateRange.endDate}
-              onChange={(customEndDate) =>
-                setFilters((c) => ({ ...c, customEndDate }))
-              }
-            />
-          </>
-        )}
-        <div className="flex flex-wrap gap-3">
-          <FilterSelect
-            label="Canal"
-            value={filters.channel}
-            options={["Todos", ...state.availableChannels]}
-            onChange={(channel) =>
-              setFilters((c) => ({ ...c, channel, campaign: "Todas", adSet: "Todos" }))
+
+        <div className="mt-6 h-[360px] w-full">
+          {isClient && chartState.timeSeries.length > 0 ? (
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart
+                data={chartState.timeSeries}
+                margin={{ top: 20, right: hasRightAxisMetrics ? 10 : 0, left: -20, bottom: 0 }}
+                barGap={8}
+              >
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
+                <XAxis 
+                  dataKey="label" 
+                  axisLine={false} 
+                  tickLine={false} 
+                  tick={{ fill: '#64748B', fontSize: 12 }} 
+                  dy={10} 
+                />
+                {hasLeftAxisMetrics ? (
+                  <YAxis
+                    yAxisId="left"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fill: "#64748B", fontSize: 12 }}
+                    tickFormatter={formatChartAxisValue}
+                    dx={-10}
+                  />
+                ) : null}
+                {hasClicksAxisMetric ? (
+                  <YAxis
+                    yAxisId="clicks"
+                    orientation="right"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fill: "#64748B", fontSize: 12 }}
+                    tickFormatter={formatChartAxisValue}
+                    hide={hasCpmAxisMetric}
+                  />
+                ) : null}
+                {hasCpmAxisMetric ? (
+                  <YAxis
+                    yAxisId="cpm"
+                    orientation="right"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fill: "#64748B", fontSize: 12 }}
+                    tickFormatter={formatChartCurrencyAxisValue}
+                    hide={hasClicksAxisMetric}
+                  />
+                ) : null}
+                <Tooltip
+                  cursor={{ fill: '#F8FAFC' }}
+                  content={({ active, payload, label }) => {
+                    if (active && payload && payload.length) {
+                      const tooltipItems = activeChartMetricOptions
+                        .map((metric) => {
+                          const entry = payload.find(
+                            (item) => item.dataKey === metric.key,
+                          );
+
+                          if (!entry) return null;
+
+                          return {
+                            key: metric.key,
+                            label: metric.label,
+                            value: entry.value as number,
+                            color: metric.color,
+                            valueType: metric.valueType,
+                          };
+                        })
+                        .filter(
+                          (
+                            item,
+                          ): item is {
+                            key: ChartMetricKey;
+                            label: string;
+                            value: number;
+                            color: string;
+                            valueType: "number" | "currency";
+                          } => item !== null,
+                        );
+
+                      return (
+                        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-lg">
+                          <div className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+                            {label}
+                          </div>
+                          <div className="mt-3 space-y-2">
+                            {tooltipItems.map((item) => (
+                              <div
+                                key={item.label}
+                                className="flex items-center justify-between gap-6 text-sm"
+                              >
+                                <span className="flex items-center gap-2 font-medium text-slate-600">
+                                  <span
+                                    className="h-2.5 w-2.5 rounded-full"
+                                    style={{ backgroundColor: item.color }}
+                                  />
+                                  {item.label}
+                                </span>
+                                <span className="font-bold text-slate-900">
+                                  {formatChartMetricValue(item, item.value)}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    }
+                    return null;
+                  }}
+                />
+                {activeChartMetricOptions.map((metric) =>
+                  metric.kind === "bar" ? (
+                    <Bar
+                      key={metric.key}
+                      yAxisId={metric.yAxisId}
+                      dataKey={metric.key}
+                      fill={metric.color}
+                      radius={[4, 4, 4, 4]}
+                      barSize={12}
+                    />
+                  ) : (
+                    <Line
+                      key={metric.key}
+                      yAxisId={metric.yAxisId}
+                      type="monotone"
+                      dataKey={metric.key}
+                      stroke={metric.color}
+                      strokeWidth={3}
+                      dot={false}
+                      activeDot={{ r: 5 }}
+                    />
+                  ),
+                )}
+              </ComposedChart>
+            </ResponsiveContainer>
+          ) : (
+            <div className="flex h-full w-full items-center justify-center rounded-lg bg-slate-50 text-sm font-medium text-slate-500">
+              Nenhum dado encontrado para a campanha e período selecionados.
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── Bottom Section: Campaign Ranking + Executive Insight ── */}
+      <section className="mt-8 grid gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
+        {/* Campaign Impressions */}
+        <article className="self-start rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <SectionHeading
+            title={`${activeCampaignRankingMetric.label} por campanha`}
+            extra={
+              <FilterSelect
+                label="Métrica"
+                value={campaignRankingMetric}
+                options={campaignRankingMetricOptions.map((metric) => ({
+                  value: metric.key,
+                  label: metric.label,
+                }))}
+                onChange={(next) =>
+                  setCampaignRankingMetric(next as CampaignRankingMetricKey)
+                }
+              />
             }
           />
-          <FilterSelect
-            label="Campanha"
-            value={filters.campaign}
-            options={state.availableCampaigns}
-            onChange={(campaign) => setFilters((c) => ({ ...c, campaign, adSet: "Todos" }))}
-          />
-          <FilterSelect
-            label="Ad Set"
-            value={filters.adSet}
-            options={state.availableAdSets}
-            onChange={(adSet) => setFilters((c) => ({ ...c, adSet }))}
-          />
-          <FilterSelect
-            label="Objetivo"
-            value={filters.objective}
-            options={["Todos", ...state.availableObjectives]}
-            onChange={(objective) => setFilters((c) => ({ ...c, objective }))}
-          />
-        </div>
-      </section>
+          <div className="mt-6 flex flex-col gap-5">
+            {campaignRankingData.map((campaign, index) => {
+                const metricValue = getCampaignRankingMetricValue(
+                  campaign,
+                  campaignRankingMetric,
+                );
+                const percentVal =
+                  (metricValue / campaignRankingMaxValue) * 100;
+                const colors = [
+                  "bg-orange-500",
+                  "bg-orange-400",
+                  "bg-orange-300",
+                  "bg-blue-600",
+                  "bg-emerald-500",
+                  "bg-purple-500",
+                ];
+                const color = colors[index % colors.length];
 
-      {/* ── Snapshot + KPIs ── */}
-      <section className="grid gap-5 xl:grid-cols-[340px_1fr]">
-        {/* Snapshot card */}
-        <article className="row-span-2 rounded-2xl bg-slate-900 p-6 text-white shadow-lg">
-          <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-orange-400">
-            Snapshot Global
+                return (
+                  <div key={campaign.campaignName} className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between text-sm gap-4">
+                      <div className="flex items-center gap-2 font-medium text-slate-700 min-w-0 flex-1">
+                        <span className={`block h-3 w-3 shrink-0 rounded-sm ${color}`}></span>
+                        <span
+                          className="truncate"
+                          title={formatCampaignLabel(campaign.campaignName)}
+                        >
+                          {formatCampaignLabel(campaign.campaignName)}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="text-slate-500">
+                          {formatCampaignRankingMetricValue(
+                            activeCampaignRankingMetric,
+                            metricValue,
+                          )}
+                        </span>
+                        <span className="font-bold text-slate-900 w-12 text-right">
+                          {new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(percentVal)}%
+                        </span>
+                      </div>
+                    </div>
+                    <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full ${color}`}
+                        style={{ width: `${percentVal}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+          </div>
+        </article>
+
+        {/* General Insight */}
+        <article className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 p-6 shadow-sm">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-orange-300">
+                Insight Geral
+              </p>
+              <h3 className="mt-2 text-xl font-bold text-white">
+                {topCampaignByImpressions
+                  ? `${formatCampaignLabel(topCampaignByImpressions.campaignName)} lidera o volume do período`
+                  : "Sem dados suficientes para leitura executiva"}
+              </h3>
+            </div>
+            <span className="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-200">
+              Recomendações
+            </span>
+          </div>
+
+          <p className="mt-5 text-sm leading-6 text-slate-300">
+            {topCampaignByImpressions
+              ? `${formatCampaignLabel(topCampaignByImpressions.campaignName)} concentra ${percent.format(topCampaignShare)}% das impressões do recorte atual. ${topCtrCampaign ? `${formatCampaignLabel(topCtrCampaign.campaignName)} lidera em CTR com ${percent.format(topCtrCampaign.ctr)}%. ` : ""}O CPM consolidado da conta está em ${currency.format(state.kpis.cpm.value)}, então a melhor oportunidade agora é redistribuir verba para as campanhas com maior resposta sem aumentar a pressão de entrega.`
+              : "Aplique filtros adicionais para gerar uma leitura consolidada da conta e priorizar as próximas ações."}
           </p>
-          <h3 className="mt-3 text-xl font-bold">Desempenho Consolidado</h3>
-          <dl className="mt-6 grid gap-4">
-            <div>
-              <dt className="text-[11px] uppercase tracking-[0.15em] text-slate-400">
-                Investimento Total
-              </dt>
-              <dd className="mt-1 text-lg font-bold">
-                {formatShortCurrency(state.kpis.spend.value)}
-              </dd>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                Campanha líder
+              </p>
+              <p className="mt-2 text-sm font-bold text-white">
+                {topCampaignByImpressions
+                  ? formatCampaignLabel(topCampaignByImpressions.campaignName)
+                  : "Sem dados"}
+              </p>
             </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-[0.15em] text-slate-400">
-                Canal Principal
-              </dt>
-              <dd className="mt-1 text-lg font-bold">
-                {state.channelBreakdown[0]?.channel ?? "—"}
-              </dd>
+            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                Participação em impressões
+              </p>
+              <p className="mt-2 text-sm font-bold text-white">
+                {percent.format(topCampaignShare)}%
+              </p>
             </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-[0.15em] text-slate-400">
-                CPM Médio
-              </dt>
-              <dd className="mt-1 text-lg font-bold">
+            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                CPM atual
+              </p>
+              <p className="mt-2 text-sm font-bold text-white">
                 {currency.format(state.kpis.cpm.value)}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-[0.15em] text-slate-400">
-                Pico de Cliques
-              </dt>
-              <dd className="mt-1 text-lg font-bold">
-                {state.seasonality.highWeekday}
-              </dd>
-            </div>
-          </dl>
-        </article>
-
-        {/* Featured KPI */}
-        <article className="flex items-center gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100">
-            <svg
-              className="h-6 w-6 text-slate-600"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={1.5}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"
-              />
-            </svg>
-          </div>
-          <div className="flex-1">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-500">
-              Investimento Total
-            </p>
-            <div className="mt-1 flex items-end gap-3">
-              <strong className="text-3xl font-bold tracking-[-0.03em] text-slate-950">
-                {currency.format(state.kpis.spend.value)}
-              </strong>
-              {deltaBadge(state.kpis.spend.delta)}
+              </p>
             </div>
           </div>
-        </article>
 
-        {/* Small KPIs */}
-        <div className="grid gap-4 sm:grid-cols-3">
-          <MetricCard
-            label="Impressões"
-            value={formatShortNumber(state.kpis.impressions.value)}
-            delta={state.kpis.impressions.delta}
-          />
-          <MetricCard
-            label="Cliques"
-            value={formatShortNumber(state.kpis.clicks.value)}
-            delta={state.kpis.clicks.delta}
-          />
-          <MetricCard
-            label="CTR% Médio"
-            value={formatPercentValue(state.kpis.ctr.value)}
-            delta={state.kpis.ctr.delta}
-            tone="good"
-          />
-        </div>
-      </section>
-
-      {/* ── Insights ── */}
-      <section id="insights" className="space-y-5">
-        <SectionHeading title="Insights Automáticos de IA" />
-        <div className="grid gap-5 md:grid-cols-3">
-          {state.insights.slice(0, 3).map((insight, index) => {
-            const meta = getInsightMeta(insight, index);
-            return (
-              <article
-                key={insight.id}
-                className={`rounded-2xl border border-slate-200 border-t-4 bg-white p-6 shadow-sm ${meta.borderClass}`}
-              >
-                <span
-                  className={`inline-block rounded-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${meta.badgeClass}`}
+          <div className="mt-6 border-t border-white/10 pt-5">
+            <h4 className="text-sm font-semibold text-white">
+              Recomendações acionáveis
+            </h4>
+            <div className="mt-3 space-y-3">
+              {state.insights.slice(0, 3).map((insight) => (
+                <div
+                  key={insight.id}
+                  className="rounded-xl border border-white/10 bg-white/5 p-4"
                 >
-                  {meta.badge}
-                </span>
-                <h3 className="mt-4 text-base font-bold text-slate-900">
-                  {insight.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {insight.summary}
-                </p>
-                <p className="mt-3 text-sm italic text-slate-500">
-                  &ldquo;Evidência: {insight.evidence}&rdquo;
-                </p>
-                <p className="mt-4 text-sm font-semibold text-orange-600">
-                  {meta.action} &rsaquo;
-                </p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ── Mix de Canais + Sazonalidade ── */}
-      <section className="grid gap-5 xl:grid-cols-2">
-        {/* Channel mix */}
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <SectionHeading title="Mix de Canais (Investimento)" />
-          <div className="mt-5 grid gap-4">
-            {state.channelBreakdown.map((channel) => {
-              const pct = totalSpend > 0 ? (channel.spend / totalSpend) * 100 : 0;
-              return (
-                <div key={channel.channel}>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold text-slate-900">
-                      {channel.channel}
-                    </span>
-                    <span className="text-sm font-semibold text-slate-700">
-                      {formatShortCurrency(channel.spend)}{" "}
-                      <span className="text-slate-400">
-                        ({percent.format(pct)}%)
-                      </span>
-                    </span>
-                  </div>
-                  <div className="mt-1.5 h-2 w-full rounded-full bg-slate-100">
-                    <div
-                      className="h-2 rounded-full bg-orange-500 transition-all"
-                      style={{ width: `${Math.min(pct, 100)}%` }}
-                    />
-                  </div>
-                  <div className="mt-1 flex gap-4 text-[11px] text-slate-500">
-                    <span>CPM {currency.format(channel.roas)}</span>
-                    <span>CTR {percent.format(channel.ctr)}%</span>
-                  </div>
+                  <p className="text-sm font-semibold text-white">
+                    {insight.title}
+                  </p>
+                  <p className="mt-1 text-sm leading-6 text-slate-300">
+                    {insight.recommendation}
+                  </p>
                 </div>
-              );
-            })}
-          </div>
-        </article>
-
-        {/* Seasonality */}
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <SectionHeading title="Sazonalidade Semanal" />
-          <div className="mt-5 h-[200px]">
-            {isClient ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={state.seasonality.weekdayAverages}>
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    stroke="#f1f5f9"
-                    vertical={false}
-                  />
-                  <XAxis
-                    dataKey="label"
-                    tick={{ fontSize: 12 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    tick={{ fontSize: 12 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip />
-                  <Bar
-                    dataKey="conversions"
-                    fill="#ea580c"
-                    radius={[6, 6, 0, 0]}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            ) : (
-              <div className="h-full rounded-xl bg-slate-50" />
-            )}
-          </div>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-slate-900 p-4 text-white">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-400">
-                Pico Mensal
-              </p>
-              <p className="mt-2 text-base font-bold">
-                {state.seasonality.highMonth}
-              </p>
-              <p className="mt-0.5 text-xs text-slate-400">
-                {state.seasonality.monthSummary}
-              </p>
-            </div>
-            <div className="rounded-xl bg-slate-900 p-4 text-white">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-400">
-                Eficiência de Horário
-              </p>
-              <p className="mt-2 text-base font-bold">
-                {state.seasonality.highWeekday}
-              </p>
-              <p className="mt-0.5 text-xs text-slate-400">
-                Dia com maior média de cliques
-              </p>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      {/* ── Campaign table ── */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionHeading title="Detalhamento de Campanhas" />
-          <div className="relative">
-            <svg
-              className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
-            <input
-              type="text"
-              placeholder="Buscar campanha..."
-              value={campaignSearch}
-              onChange={(e) => setCampaignSearch(e.target.value)}
-              className="rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-orange-400"
-            />
-          </div>
-        </div>
-        <div className="mt-5 overflow-x-auto">
-          <table className="min-w-full text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
-                <th className="pb-3 pr-4">Campanha</th>
-                <th className="pb-3 pr-4">Canal</th>
-                <th className="pb-3 pr-4">Investimento</th>
-                <th className="pb-3 pr-4">Impressões</th>
-                <th className="pb-3 pr-4">Cliques</th>
-                <th className="pb-3 pr-4">CTR</th>
-                <th className="pb-3 pr-4">CPM</th>
-                <th className="pb-3">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredCampaigns.map((campaign) => (
-                <tr
-                  key={campaign.campaignName}
-                  className="border-b border-slate-100 last:border-b-0"
-                >
-                  <td className="py-3.5 pr-4 font-medium text-slate-900">
-                    {campaign.campaignName}
-                  </td>
-                  <td className="py-3.5 pr-4">
-                    <span
-                      className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${getChannelBadgeClass(campaign.channel)}`}
-                    >
-                      {campaign.channel}
-                    </span>
-                  </td>
-                  <td className="py-3.5 pr-4 text-slate-700">
-                    {currency.format(campaign.spend)}
-                  </td>
-                  <td className="py-3.5 pr-4 text-slate-700">
-                    {formatShortNumber(campaign.impressions)}
-                  </td>
-                  <td className="py-3.5 pr-4 text-slate-700">
-                    {formatShortNumber(campaign.clicks)}
-                  </td>
-                  <td className="py-3.5 pr-4 text-slate-700">
-                    {percent.format(campaign.ctr)}%
-                  </td>
-                  <td className="py-3.5 pr-4 text-slate-700">
-                    {currency.format(campaign.cpm)}
-                  </td>
-                  <td className="py-3.5">
-                    <span className="flex items-center gap-1.5 text-xs font-medium text-emerald-600">
-                      <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                      Ativa
-                    </span>
-                  </td>
-                </tr>
               ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* ── Correlation & Advanced ── */}
-      <section className="space-y-5">
-        <SectionHeading title="Correlação & Análise Avançada" />
-        <div className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr]">
-          {/* Scatter */}
-          <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <p className="text-sm font-bold text-slate-900">
-              Distribuição de CTR vs CPM por Criativo
-            </p>
-            <div className="mt-4 h-[320px]">
-              {isClient ? (
-                <ResponsiveContainer width="100%" height="100%">
-                  <ScatterChart>
-                    <CartesianGrid
-                      strokeDasharray="3 3"
-                      stroke="#f1f5f9"
-                    />
-                    <XAxis
-                      dataKey="ctr"
-                      type="number"
-                      name="CTR"
-                      tick={{ fontSize: 12 }}
-                      axisLine={false}
-                    />
-                    <YAxis
-                      dataKey="cvr"
-                      type="number"
-                      name="CPM"
-                      tick={{ fontSize: 12 }}
-                      axisLine={false}
-                    />
-                    <Tooltip cursor={{ strokeDasharray: "4 4" }} />
-                    <Legend />
-                    <Scatter
-                      name="Foto"
-                      data={state.scatterSeries.filter(
-                        (_, i) => i % 2 === 0,
-                      )}
-                      fill="#ea580c"
-                    />
-                    <Scatter
-                      name="Vídeo"
-                      data={state.scatterSeries.filter(
-                        (_, i) => i % 2 !== 0,
-                      )}
-                      fill="#0f172a"
-                    />
-                  </ScatterChart>
-                </ResponsiveContainer>
-              ) : (
-                <div className="h-full rounded-xl bg-slate-50" />
-              )}
             </div>
-          </article>
-
-          {/* Correlation insight */}
-          <article className="flex flex-col justify-between rounded-2xl bg-slate-900 p-6 text-white shadow-lg">
-            <div>
-              <h3 className="text-lg font-bold">Matriz de Correlação</h3>
-              {topCorrelation ? (
-                <p className="mt-4 text-sm leading-relaxed text-slate-300">
-                  A correlação entre o aumento de{" "}
-                  <strong className="text-white">
-                    {topCorrelation.leftMetric}
-                  </strong>{" "}
-                  e{" "}
-                  <strong className="text-white">
-                    {topCorrelation.rightMetric}
-                  </strong>{" "}
-                  é de{" "}
-                  <strong className="text-white">
-                    {decimal.format(topCorrelation.coefficient)}
-                  </strong>
-                  , indicando{" "}
-                  {topCorrelation.strength === "forte"
-                    ? "forte influência"
-                    : topCorrelation.strength === "moderada"
-                      ? "influência moderada"
-                      : "influência fraca"}
-                  .
-                </p>
-              ) : (
-                <p className="mt-4 text-sm text-slate-400">
-                  Sem dados suficientes para calcular correlações.
-                </p>
-              )}
-            </div>
-            <div className="mt-6">
-              <div className="rounded-xl bg-white/10 p-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-400">
-                  Dica Estratégica
-                </p>
-                <p className="mt-2 text-sm text-slate-300">
-                  Foque em criativos de vídeo para topo de funil nas terças e
-                  quartas.
-                </p>
-              </div>
-              <button
-                type="button"
-                className="mt-4 w-full rounded-xl bg-orange-600 py-3 text-sm font-bold uppercase tracking-[0.1em] text-white transition hover:bg-orange-700"
-              >
-                Gerar Relatório IA
-              </button>
-            </div>
-          </article>
-        </div>
+          </div>
+        </article>
       </section>
     </>
   );
@@ -1059,7 +1103,7 @@ function AdSetsView({
               <div className="grid gap-4 p-5">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-500">
-                    {adSet.campaignName}
+                    {formatCampaignLabel(adSet.campaignName)}
                   </p>
                   <h3 className="mt-1 text-lg font-bold text-slate-900">
                     {adSet.adSetName}
@@ -1108,166 +1152,151 @@ function AdSetsView({
         </div>
       </section>
 
-      {/* Charts */}
-      <section className="grid gap-5 xl:grid-cols-2">
+      {/* ── Bottom Section: Sales by category & Countries ── */}
+      <section className="mt-8 grid gap-5 lg:grid-cols-[1.5fr_1fr]">
+        {/* Sales by product category (Donut Chart representation) */}
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <p className="text-sm font-bold text-slate-900">
-            Spend e cliques por ad set
-          </p>
-          <div className="mt-4 h-[320px]">
-            {isClient ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart
-                  data={state.adSetAnalysis.ranking.slice(0, 8)}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-                  <XAxis
-                    dataKey="adSetName"
-                    tick={{ fontSize: 11 }}
-                    interval={0}
-                    angle={-18}
-                    textAnchor="end"
-                    height={60}
-                  />
-                  <YAxis yAxisId="left" tick={{ fontSize: 12 }} />
-                  <YAxis
-                    yAxisId="right"
-                    orientation="right"
-                    tick={{ fontSize: 12 }}
-                  />
-                  <Tooltip />
-                  <Legend />
-                  <Bar
-                    yAxisId="left"
-                    dataKey="spend"
-                    name="Spend"
-                    fill="#0f172a"
-                    radius={[6, 6, 0, 0]}
-                  />
-                  <Line
-                    yAxisId="right"
-                    type="monotone"
-                    dataKey="clicks"
-                    name="Cliques"
-                    stroke="#ea580c"
-                    strokeWidth={2.5}
-                    dot={false}
-                  />
-                </ComposedChart>
-              </ResponsiveContainer>
-            ) : (
-              <div className="h-full rounded-xl bg-slate-50" />
-            )}
-          </div>
-        </article>
-
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <p className="text-sm font-bold text-slate-900">
-            Frequência x CTR
-          </p>
-          <div className="mt-4 h-[320px]">
-            {isClient ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <ScatterChart>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-                  <XAxis
-                    dataKey="frequency"
-                    type="number"
-                    name="Frequência"
-                    tick={{ fontSize: 12 }}
-                  />
-                  <YAxis
-                    dataKey="ctr"
-                    type="number"
-                    name="CTR"
-                    tick={{ fontSize: 12 }}
-                  />
-                  <Tooltip cursor={{ strokeDasharray: "4 4" }} />
-                  <Scatter
-                    data={state.adSetAnalysis.scatter}
-                    fill="#ea580c"
-                  />
-                </ScatterChart>
-              </ResponsiveContainer>
-            ) : (
-              <div className="h-full rounded-xl bg-slate-50" />
-            )}
-          </div>
-        </article>
-      </section>
-
-      {/* Table + Insights */}
-      <section className="grid gap-5 xl:grid-cols-2">
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <p className="text-sm font-bold text-slate-900">
-            Conjuntos priorizados
-          </p>
-          <div className="mt-4 overflow-x-auto">
-            <table className="min-w-full text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
-                  <th className="pb-3 pr-4">Ad set</th>
-                  <th className="pb-3 pr-4">Spend</th>
-                  <th className="pb-3 pr-4">Cliques</th>
-                  <th className="pb-3 pr-4">CTR</th>
-                  <th className="pb-3 pr-4">CPM</th>
-                  <th className="pb-3">Freq.</th>
-                </tr>
-              </thead>
-              <tbody>
-                {state.adSetAnalysis.ranking.slice(0, 8).map((adSet) => (
-                  <tr
-                    key={`${adSet.campaignName}-${adSet.adSetName}`}
-                    className="border-b border-slate-100 last:border-b-0"
-                  >
-                    <td className="py-3 pr-4">
-                      <div className="font-medium text-slate-900">
-                        {adSet.adSetName}
-                      </div>
-                      <div className="text-xs text-slate-500">
-                        {adSet.campaignName}
-                      </div>
-                    </td>
-                    <td className="py-3 pr-4 text-slate-700">
-                      {currency.format(adSet.spend)}
-                    </td>
-                    <td className="py-3 pr-4 text-slate-700">
-                      {number.format(adSet.clicks)}
-                    </td>
-                    <td className="py-3 pr-4 text-slate-700">
-                      {percent.format(adSet.ctr)}%
-                    </td>
-                    <td className="py-3 pr-4 text-slate-700">
-                      {currency.format(adSet.cpm)}
-                    </td>
-                    <td className="py-3 text-slate-900">
-                      {decimal.format(adSet.frequency)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <p className="text-sm font-bold text-slate-900">
-            Leitura executiva da estrutura
-          </p>
-          <div className="mt-4 grid gap-4">
-            {state.adSetAnalysis.insights.map((insight) => (
-              <div key={insight.title} className="rounded-xl bg-slate-50 p-4">
-                <h4 className="text-sm font-bold text-slate-900">
-                  {insight.title}
-                </h4>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                  {insight.summary}
-                </p>
-                <p className="mt-2 text-sm font-medium text-slate-800">
-                  {insight.evidence}
-                </p>
+          <SectionHeading title="Sales by product category" />
+          <div className="mt-6 flex flex-col md:flex-row items-center justify-between gap-8 h-full">
+            {/* Legend grid */}
+            <div className="grid grid-cols-2 gap-x-8 gap-y-4 w-full md:w-auto">
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-3 w-3 rounded-sm bg-purple-500"></span>
+                  Living room
+                </div>
+                <span className="font-bold text-slate-900">25%</span>
               </div>
-            ))}
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-3 w-3 rounded-sm bg-blue-500"></span>
+                  Kids
+                </div>
+                <span className="font-bold text-slate-900">17%</span>
+              </div>
+              
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-3 w-3 rounded-sm bg-purple-400"></span>
+                  Office
+                </div>
+                <span className="font-bold text-slate-900">13%</span>
+              </div>
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-3 w-3 rounded-sm bg-teal-400"></span>
+                  Bedroom
+                </div>
+                <span className="font-bold text-slate-900">12%</span>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-3 w-3 rounded-sm bg-pink-400"></span>
+                  Kitchen
+                </div>
+                <span className="font-bold text-slate-900">9%</span>
+              </div>
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-3 w-3 rounded-sm bg-pink-300"></span>
+                  Bathroom
+                </div>
+                <span className="font-bold text-slate-900">8%</span>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-3 w-3 rounded-sm bg-rose-400"></span>
+                  Dining room
+                </div>
+                <span className="font-bold text-slate-900">6%</span>
+              </div>
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-3 w-3 rounded-sm bg-amber-400"></span>
+                  Decor
+                </div>
+                <span className="font-bold text-slate-900">5%</span>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-3 w-3 rounded-sm bg-emerald-400"></span>
+                  Lighting
+                </div>
+                <span className="font-bold text-slate-900">3%</span>
+              </div>
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-3 w-3 rounded-sm bg-green-400"></span>
+                  Outdoor
+                </div>
+                <span className="font-bold text-slate-900">2%</span>
+              </div>
+            </div>
+
+            {/* Custom CSS Donut (simulando a prop da imagem) */}
+            <div className="relative h-56 w-56 shrink-0 aspect-square rounded-full flex items-center justify-center p-3 mt-4 md:mt-0" style={{ background: 'conic-gradient(#a855f7 0% 25%, #3b82f6 25% 42%, #c084fc 42% 55%, #2dd4bf 55% 67%, #f472b6 67% 76%, #f9a8d4 76% 84%, #fb7185 84% 90%, #fbbf24 90% 95%, #34d399 95% 98%, #4ade80 98% 100%)' }}>
+               <div className="h-full w-full rounded-full bg-white shadow-inner"></div>
+            </div>
+          </div>
+        </article>
+
+        {/* Sales by countries */}
+        <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm overflow-hidden flex flex-col">
+          <SectionHeading title="Sales by countries" />
+          <div className="mt-6 flex-1 flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-2 w-2 rounded-full bg-emerald-600"></span> Poland
+                </div>
+                <span className="font-bold text-slate-900">19%</span>
+              </div>
+              <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-2 w-2 rounded-full bg-emerald-600"></span> Austria
+                </div>
+                <span className="font-bold text-slate-900">15%</span>
+              </div>
+              <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-2 w-2 rounded-full bg-emerald-600"></span> Spain
+                </div>
+                <span className="font-bold text-slate-900">13%</span>
+              </div>
+              <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-2 w-2 rounded-full bg-emerald-600"></span> Romania
+                </div>
+                <span className="font-bold text-slate-900">12%</span>
+              </div>
+              <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-2 w-2 rounded-full bg-slate-300"></span> France
+                </div>
+                <span className="font-bold text-slate-900">11%</span>
+              </div>
+              <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-2 w-2 rounded-full bg-slate-300"></span> Italy
+                </div>
+                <span className="font-bold text-slate-900">10%</span>
+              </div>
+              <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-2 w-2 rounded-full bg-slate-300"></span> Germany
+                </div>
+                <span className="font-bold text-slate-900">10%</span>
+              </div>
+              <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center gap-2 font-medium text-slate-700">
+                  <span className="block h-2 w-2 rounded-full bg-slate-300"></span> Ukraine
+                </div>
+                <span className="font-bold text-slate-900">9%</span>
+              </div>
+            </div>
           </div>
         </article>
       </section>

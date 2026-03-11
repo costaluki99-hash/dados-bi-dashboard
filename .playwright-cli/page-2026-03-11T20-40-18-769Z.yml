@@ -1,0 +1,202 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - generic [ref=e8]: Análise de Ads
+      - navigation [ref=e9]:
+        - generic [ref=e10]:
+          - heading "Análises" [level=3] [ref=e11]
+          - generic [ref=e12]:
+            - link "Dashboard" [ref=e13] [cursor=pointer]:
+              - /url: /
+              - img [ref=e14]
+              - text: Dashboard
+            - link "Insights IA" [ref=e19] [cursor=pointer]:
+              - /url: /insights
+              - img [ref=e20]
+              - text: Insights IA
+            - generic [ref=e22]:
+              - img [ref=e23]
+              - text: Marketplace
+            - generic [ref=e27]:
+              - img [ref=e28]
+              - text: Pedidos
+            - generic [ref=e32]:
+              - img [ref=e33]
+              - text: Rastreamento
+            - generic [ref=e36]:
+              - img [ref=e37]
+              - text: Clientes
+            - generic [ref=e42]:
+              - img [ref=e43]
+              - text: Descontos
+        - generic [ref=e47]:
+          - heading "Pagamentos" [level=3] [ref=e48]
+          - generic [ref=e49]:
+            - generic [ref=e50]:
+              - img [ref=e51]
+              - text: Livro-razão
+            - generic [ref=e53]:
+              - img [ref=e54]
+              - text: Impostos
+        - generic [ref=e57]:
+          - heading "Sistema" [level=3] [ref=e58]
+          - generic [ref=e59]:
+            - link "Configurações" [ref=e60] [cursor=pointer]:
+              - /url: /settings
+              - img [ref=e61]
+              - text: Configurações
+            - button "Modo Escuro" [ref=e64]:
+              - generic [ref=e65]:
+                - img [ref=e66]
+                - text: Modo Escuro
+      - generic [ref=e70]:
+        - generic [ref=e71]:
+          - generic [ref=e72]: HN
+          - generic [ref=e73]:
+            - paragraph [ref=e74]: Harper Nelson
+            - paragraph [ref=e75]: Admin Manager
+        - link "Sair" [ref=e76] [cursor=pointer]:
+          - /url: /login
+          - img [ref=e77]
+          - text: Sair
+    - main [ref=e81]:
+      - main [ref=e82]:
+        - generic [ref=e83]:
+          - generic [ref=e84]:
+            - heading "Dashboard" [level=1] [ref=e85]
+            - generic [ref=e86]:
+              - img [ref=e87]
+              - generic [ref=e89]: "Time period:"
+              - combobox [ref=e90]:
+                - option "Últimos 30 dias" [selected]
+                - option "Últimos 90 dias"
+                - option "Últimos 180 dias"
+                - option "Últimos 365 dias"
+                - option "Personalizado"
+          - generic [ref=e91]:
+            - article [ref=e92]:
+              - generic [ref=e93]:
+                - img [ref=e94]
+                - heading "Total customers" [level=3] [ref=e99]
+              - generic [ref=e100]:
+                - strong [ref=e101]: 5,23M
+                - generic [ref=e102]:
+                  - img [ref=e103]
+                  - text: 2,5%
+            - article [ref=e105]:
+              - generic [ref=e106]:
+                - img [ref=e107]
+                - heading "Total revenue" [level=3] [ref=e110]
+              - generic [ref=e111]:
+                - strong [ref=e112]: R$ 5,84k
+                - generic [ref=e113]:
+                  - img [ref=e114]
+                  - text: 0,5%
+            - article [ref=e116]:
+              - generic [ref=e117]:
+                - img [ref=e118]
+                - heading "Total orders" [level=3] [ref=e121]
+              - generic [ref=e122]:
+                - strong [ref=e123]: 3,78k
+                - generic [ref=e124]:
+                  - img [ref=e125]
+                  - text: 0,2%
+            - article [ref=e127]:
+              - generic [ref=e128]:
+                - img [ref=e129]
+                - heading "Total returns" [level=3] [ref=e132]
+              - generic [ref=e133]:
+                - strong [ref=e134]: "377"
+                - generic [ref=e135]:
+                  - img [ref=e136]
+                  - text: 0,1%
+            - button "Add data" [ref=e138]:
+              - img [ref=e140]
+              - generic [ref=e141]: Add data
+          - generic [ref=e142]:
+            - generic [ref=e143]:
+              - heading "Product sales" [level=2] [ref=e144]
+              - generic [ref=e145]:
+                - generic [ref=e148]: Gross margin
+                - generic [ref=e151]: Revenue
+            - application [ref=e155]:
+              - generic [ref=e159]:
+                - generic [ref=e160]:
+                  - generic [ref=e162]: 1 Jul
+                  - generic [ref=e164]: 2 Jul
+                  - generic [ref=e166]: 3 Jul
+                  - generic [ref=e168]: 4 Jul
+                  - generic [ref=e170]: 5 Jul
+                  - generic [ref=e172]: 6 Jul
+                  - generic [ref=e174]: 7 Jul
+                - generic [ref=e175]:
+                  - generic [ref=e177]: 0 K
+                  - generic [ref=e179]: 0.15 K
+                  - generic [ref=e181]: 0.3 K
+                  - generic [ref=e183]: 0.45 K
+                  - generic [ref=e185]: 0.6 K
+          - generic [ref=e186]:
+            - article [ref=e187]:
+              - heading "Sales by product category" [level=2] [ref=e189]
+              - generic [ref=e191]:
+                - generic [ref=e192]:
+                  - generic [ref=e193]: Living room
+                  - generic [ref=e195]: 25%
+                - generic [ref=e196]:
+                  - generic [ref=e197]: Kids
+                  - generic [ref=e199]: 17%
+                - generic [ref=e200]:
+                  - generic [ref=e201]: Office
+                  - generic [ref=e203]: 13%
+                - generic [ref=e204]:
+                  - generic [ref=e205]: Bedroom
+                  - generic [ref=e207]: 12%
+                - generic [ref=e208]:
+                  - generic [ref=e209]: Kitchen
+                  - generic [ref=e211]: 9%
+                - generic [ref=e212]:
+                  - generic [ref=e213]: Bathroom
+                  - generic [ref=e215]: 8%
+                - generic [ref=e216]:
+                  - generic [ref=e217]: Dining room
+                  - generic [ref=e219]: 6%
+                - generic [ref=e220]:
+                  - generic [ref=e221]: Decor
+                  - generic [ref=e223]: 5%
+                - generic [ref=e224]:
+                  - generic [ref=e225]: Lighting
+                  - generic [ref=e227]: 3%
+                - generic [ref=e228]:
+                  - generic [ref=e229]: Outdoor
+                  - generic [ref=e231]: 2%
+            - article [ref=e234]:
+              - heading "Sales by countries" [level=2] [ref=e236]
+              - generic [ref=e238]:
+                - generic [ref=e239]:
+                  - generic [ref=e240]: Poland
+                  - generic [ref=e242]: 19%
+                - generic [ref=e243]:
+                  - generic [ref=e244]: Austria
+                  - generic [ref=e246]: 15%
+                - generic [ref=e247]:
+                  - generic [ref=e248]: Spain
+                  - generic [ref=e250]: 13%
+                - generic [ref=e251]:
+                  - generic [ref=e252]: Romania
+                  - generic [ref=e254]: 12%
+                - generic [ref=e255]:
+                  - generic [ref=e256]: France
+                  - generic [ref=e258]: 11%
+                - generic [ref=e259]:
+                  - generic [ref=e260]: Italy
+                  - generic [ref=e262]: 10%
+                - generic [ref=e263]:
+                  - generic [ref=e264]: Germany
+                  - generic [ref=e266]: 10%
+                - generic [ref=e267]:
+                  - generic [ref=e268]: Ukraine
+                  - generic [ref=e270]: 9%
+  - alert [ref=e271]
+  - generic [ref=e272]: 0 K

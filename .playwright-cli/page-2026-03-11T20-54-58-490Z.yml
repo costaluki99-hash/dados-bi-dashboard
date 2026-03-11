@@ -1,0 +1,706 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - generic [ref=e8]: Análise de Ads
+      - navigation [ref=e9]:
+        - generic [ref=e10]:
+          - heading "Performance" [level=3] [ref=e11]
+          - generic [ref=e12]:
+            - link "Overview" [ref=e13] [cursor=pointer]:
+              - /url: /
+              - img [ref=e14]
+              - text: Overview
+            - link "Insights IA" [ref=e19] [cursor=pointer]:
+              - /url: /insights
+              - img [ref=e20]
+              - text: Insights IA
+            - link "Campanhas" [ref=e22] [cursor=pointer]:
+              - /url: /campaigns
+              - img [ref=e23]
+              - text: Campanhas
+            - generic [ref=e27]:
+              - img [ref=e28]
+              - text: Públicos & Conjuntos
+            - generic [ref=e33]:
+              - img [ref=e34]
+              - text: Criativos
+        - generic [ref=e38]:
+          - heading "Operacional" [level=3] [ref=e39]
+          - generic [ref=e40]:
+            - generic [ref=e41]:
+              - img [ref=e42]
+              - text: Automações
+            - generic [ref=e44]:
+              - img [ref=e45]
+              - text: Faturamento
+        - generic [ref=e48]:
+          - heading "Sistema" [level=3] [ref=e49]
+          - generic [ref=e50]:
+            - link "Configurações" [ref=e51] [cursor=pointer]:
+              - /url: /settings
+              - img [ref=e52]
+              - text: Configurações
+            - button "Modo Escuro" [ref=e55]:
+              - generic [ref=e56]:
+                - img [ref=e57]
+                - text: Modo Escuro
+      - generic [ref=e61]:
+        - generic [ref=e62]:
+          - generic [ref=e63]: HN
+          - generic [ref=e64]:
+            - paragraph [ref=e65]: Harper Nelson
+            - paragraph [ref=e66]: Admin Manager
+        - link "Sair" [ref=e67] [cursor=pointer]:
+          - /url: /login
+          - img [ref=e68]
+          - text: Sair
+    - main [ref=e72]:
+      - main [ref=e75]:
+        - generic [ref=e77]:
+          - generic [ref=e78]:
+            - heading "Campanhas" [level=1] [ref=e79]
+            - paragraph [ref=e80]: Acompanhe e filtre os resultados a nível de Ad Set
+          - generic [ref=e81]:
+            - generic [ref=e83]:
+              - generic [ref=e84]:
+                - combobox "Todas as Campanhas" [ref=e85] [cursor=pointer]:
+                  - option "Todas as Campanhas" [selected]
+                  - option "Alwayson Causas"
+                  - option "Alwayson Entretenimento"
+                  - option "Alwayson Gastronomia"
+                  - option "Alwayson Infantil"
+                  - option "Alwayson Moda"
+                  - option "Alwayson Saude"
+                  - option "Poafw2026 Aon Interesses"
+                  - option "Poafw2026 Aon Profissionais"
+                - generic:
+                  - img
+              - generic [ref=e86]:
+                - combobox [ref=e87] [cursor=pointer]:
+                  - option "Últimos 7 dias"
+                  - option "Últimos 30 dias" [selected]
+                  - option "Personalizado"
+                - generic:
+                  - img
+            - generic [ref=e88]:
+              - generic [ref=e89]:
+                - generic [ref=e90]:
+                  - img [ref=e92]
+                  - heading "Alwayson Infantil" [level=2] [ref=e96]
+                - generic [ref=e97]:
+                  - generic [ref=e98]:
+                    - generic [ref=e99]: Impressões
+                    - generic "1.472.234" [ref=e100]
+                  - generic [ref=e101]:
+                    - generic [ref=e102]: Alcance
+                    - generic "1.428.229" [ref=e103]
+                  - generic [ref=e104]:
+                    - generic [ref=e105]: Cliques
+                    - generic "841" [ref=e106]
+                  - generic [ref=e107]:
+                    - generic [ref=e108]: CTR
+                    - generic [ref=e109]: 0.06%
+                  - generic [ref=e110]:
+                    - generic [ref=e111]: Frequência
+                    - generic [ref=e112]: "1.03"
+                  - generic [ref=e113]:
+                    - generic [ref=e114]: Investimento
+                    - generic "R$ 1.688,06" [ref=e115]
+                - generic [ref=e116]:
+                  - heading "Anúncios (4)" [level=3] [ref=e118]
+                  - generic [ref=e119]:
+                    - generic [ref=e120]:
+                      - generic [ref=e121]:
+                        - img [ref=e123]
+                        - heading "w3_meta_cpm_alcance_iguatemi_alwayson_infantil_fev26-safari-collab-brincandoporai_reels_ad02_12022026" [level=4] [ref=e126]
+                      - generic [ref=e127]:
+                        - generic [ref=e128]:
+                          - generic [ref=e129]: Impressões
+                          - generic [ref=e130]: "900.895"
+                        - generic [ref=e131]:
+                          - generic [ref=e132]: Alcance
+                          - generic [ref=e133]: "865.576"
+                        - generic [ref=e134]:
+                          - generic [ref=e135]: Cliques
+                          - generic [ref=e136]: "630"
+                        - generic [ref=e137]:
+                          - generic [ref=e138]: CTR
+                          - generic [ref=e139]: 0.07%
+                        - generic [ref=e140]:
+                          - generic [ref=e141]: CPC
+                          - generic [ref=e142]: R$ 1,72
+                        - generic [ref=e143]:
+                          - generic [ref=e144]: Gasto
+                          - generic [ref=e145]: R$ 1.084,95
+                    - generic [ref=e146]:
+                      - generic [ref=e147]:
+                        - img [ref=e149]
+                        - heading "w3_meta_cpm_alcance_iguatemi_alwayson_infantil_fev26-janelamagica-volta_reels_ad05_12022026" [level=4] [ref=e152]
+                      - generic [ref=e153]:
+                        - generic [ref=e154]:
+                          - generic [ref=e155]: Impressões
+                          - generic [ref=e156]: "341.359"
+                        - generic [ref=e157]:
+                          - generic [ref=e158]: Alcance
+                          - generic [ref=e159]: "335.793"
+                        - generic [ref=e160]:
+                          - generic [ref=e161]: Cliques
+                          - generic [ref=e162]: "143"
+                        - generic [ref=e163]:
+                          - generic [ref=e164]: CTR
+                          - generic [ref=e165]: 0.04%
+                        - generic [ref=e166]:
+                          - generic [ref=e167]: CPC
+                          - generic [ref=e168]: R$ 2,58
+                        - generic [ref=e169]:
+                          - generic [ref=e170]: Gasto
+                          - generic [ref=e171]: R$ 369,01
+                    - generic [ref=e172]:
+                      - generic [ref=e173]:
+                        - img [ref=e175]
+                        - heading "w3_meta_cpm_alcance_iguatemi_alwayson_infantil_fev26-safari-habitatnatural_reels_ad01_12022026" [level=4] [ref=e178]
+                      - generic [ref=e179]:
+                        - generic [ref=e180]:
+                          - generic [ref=e181]: Impressões
+                          - generic [ref=e182]: "208.273"
+                        - generic [ref=e183]:
+                          - generic [ref=e184]: Alcance
+                          - generic [ref=e185]: "205.645"
+                        - generic [ref=e186]:
+                          - generic [ref=e187]: Cliques
+                          - generic [ref=e188]: "58"
+                        - generic [ref=e189]:
+                          - generic [ref=e190]: CTR
+                          - generic [ref=e191]: 0.03%
+                        - generic [ref=e192]:
+                          - generic [ref=e193]: CPC
+                          - generic [ref=e194]: R$ 3,63
+                        - generic [ref=e195]:
+                          - generic [ref=e196]: Gasto
+                          - generic [ref=e197]: R$ 210,44
+                    - generic [ref=e198]:
+                      - generic [ref=e199]:
+                        - img [ref=e201]
+                        - heading "w3_meta_cpm_alcance_iguatemi_alwayson_infantil_fev26-janelamagica-convite_reels_ad03_12022026" [level=4] [ref=e204]
+                      - generic [ref=e205]:
+                        - generic [ref=e206]:
+                          - generic [ref=e207]: Impressões
+                          - generic [ref=e208]: "21.707"
+                        - generic [ref=e209]:
+                          - generic [ref=e210]: Alcance
+                          - generic [ref=e211]: "21.215"
+                        - generic [ref=e212]:
+                          - generic [ref=e213]: Cliques
+                          - generic [ref=e214]: "10"
+                        - generic [ref=e215]:
+                          - generic [ref=e216]: CTR
+                          - generic [ref=e217]: 0.05%
+                        - generic [ref=e218]:
+                          - generic [ref=e219]: CPC
+                          - generic [ref=e220]: R$ 2,37
+                        - generic [ref=e221]:
+                          - generic [ref=e222]: Gasto
+                          - generic [ref=e223]: R$ 23,66
+                  - generic [ref=e224]:
+                    - generic [ref=e225]:
+                      - img [ref=e227]
+                      - heading "Insights" [level=4] [ref=e229]
+                    - paragraph [ref=e230]: O anúncio "w3_meta_cpm_alcance_iguatemi_alwayson_infantil_fev26-safari-collab-brincandoporai_reels_ad02_12022026" domina a campanha com maior tração. Ele engloba a maior parcela de público em impressões, atrai um forte CTR (0.07%) e mantém o orçamento sob controle (menor custo por clique). Sem dúvida a melhor conversão do orçamento da campanha.
+              - generic [ref=e231]:
+                - generic [ref=e232]:
+                  - img [ref=e234]
+                  - heading "Alwayson Gastronomia" [level=2] [ref=e238]
+                - generic [ref=e239]:
+                  - generic [ref=e240]:
+                    - generic [ref=e241]: Impressões
+                    - generic "1.106.337" [ref=e242]
+                  - generic [ref=e243]:
+                    - generic [ref=e244]: Alcance
+                    - generic "1.086.814" [ref=e245]
+                  - generic [ref=e246]:
+                    - generic [ref=e247]: Cliques
+                    - generic "1.136" [ref=e248]
+                  - generic [ref=e249]:
+                    - generic [ref=e250]: CTR
+                    - generic [ref=e251]: 0.10%
+                  - generic [ref=e252]:
+                    - generic [ref=e253]: Frequência
+                    - generic [ref=e254]: "1.02"
+                  - generic [ref=e255]:
+                    - generic [ref=e256]: Investimento
+                    - generic "R$ 1.210,78" [ref=e257]
+                - generic [ref=e258]:
+                  - heading "Anúncios (2)" [level=3] [ref=e260]
+                  - generic [ref=e261]:
+                    - generic [ref=e262]:
+                      - generic [ref=e263]:
+                        - img [ref=e265]
+                        - heading "w3_meta_cpm_alcance_iguatemi_alwayson_gastronomia_fev26-gardens-saboresdeverao_carrossel_ad02_18022026" [level=4] [ref=e268]
+                      - generic [ref=e269]:
+                        - generic [ref=e270]:
+                          - generic [ref=e271]: Impressões
+                          - generic [ref=e272]: 1.094.175
+                        - generic [ref=e273]:
+                          - generic [ref=e274]: Alcance
+                          - generic [ref=e275]: 1.074.853
+                        - generic [ref=e276]:
+                          - generic [ref=e277]: Cliques
+                          - generic [ref=e278]: "1.126"
+                        - generic [ref=e279]:
+                          - generic [ref=e280]: CTR
+                          - generic [ref=e281]: 0.10%
+                        - generic [ref=e282]:
+                          - generic [ref=e283]: CPC
+                          - generic [ref=e284]: R$ 1,07
+                        - generic [ref=e285]:
+                          - generic [ref=e286]: Gasto
+                          - generic [ref=e287]: R$ 1.200,45
+                    - generic [ref=e288]:
+                      - generic [ref=e289]:
+                        - img [ref=e291]
+                        - heading "w3_meta_cpm_alcance_iguatemi_alwayson_gastronomia_fev26-veraorefrescante_carrossel_ad01_12022026" [level=4] [ref=e294]
+                      - generic [ref=e295]:
+                        - generic [ref=e296]:
+                          - generic [ref=e297]: Impressões
+                          - generic [ref=e298]: "12.162"
+                        - generic [ref=e299]:
+                          - generic [ref=e300]: Alcance
+                          - generic [ref=e301]: "11.961"
+                        - generic [ref=e302]:
+                          - generic [ref=e303]: Cliques
+                          - generic [ref=e304]: "10"
+                        - generic [ref=e305]:
+                          - generic [ref=e306]: CTR
+                          - generic [ref=e307]: 0.08%
+                        - generic [ref=e308]:
+                          - generic [ref=e309]: CPC
+                          - generic [ref=e310]: R$ 1,03
+                        - generic [ref=e311]:
+                          - generic [ref=e312]: Gasto
+                          - generic [ref=e313]: R$ 10,33
+                  - generic [ref=e314]:
+                    - generic [ref=e315]:
+                      - img [ref=e317]
+                      - heading "Insights" [level=4] [ref=e319]
+                    - paragraph [ref=e320]: "O comportamento desta campanha está distribuído: \"w3_meta_cpm_alcance_iguatemi_alwayson_gastronomia_fev26-gardens-saboresdeverao_carrossel_ad02_18022026\" tem volume escalável na base fria, mas os resultados financeiros da entrada do lead estão fragmentados em outras peças menores. É ideal acompanhar a variação que manteve menor CPC para mitigar desperdícios de tráfego."
+              - generic [ref=e321]:
+                - generic [ref=e322]:
+                  - img [ref=e324]
+                  - heading "Alwayson Saude" [level=2] [ref=e328]
+                - generic [ref=e329]:
+                  - generic [ref=e330]:
+                    - generic [ref=e331]: Impressões
+                    - generic "552.220" [ref=e332]
+                  - generic [ref=e333]:
+                    - generic [ref=e334]: Alcance
+                    - generic "544.727" [ref=e335]
+                  - generic [ref=e336]:
+                    - generic [ref=e337]: Cliques
+                    - generic "373" [ref=e338]
+                  - generic [ref=e339]:
+                    - generic [ref=e340]: CTR
+                    - generic [ref=e341]: 0.07%
+                  - generic [ref=e342]:
+                    - generic [ref=e343]: Frequência
+                    - generic [ref=e344]: "1.01"
+                  - generic [ref=e345]:
+                    - generic [ref=e346]: Investimento
+                    - generic "R$ 628,88" [ref=e347]
+                - generic [ref=e348]:
+                  - heading "Anúncios (1)" [level=3] [ref=e350]
+                  - generic [ref=e352]:
+                    - generic [ref=e353]:
+                      - img [ref=e355]
+                      - heading "w3_meta_cpm_alcance_iguatemi_alwayson_saude_fev26-bodytech-aulascoletivas_reels_ad01_24022026" [level=4] [ref=e358]
+                    - generic [ref=e359]:
+                      - generic [ref=e360]:
+                        - generic [ref=e361]: Impressões
+                        - generic [ref=e362]: "552.220"
+                      - generic [ref=e363]:
+                        - generic [ref=e364]: Alcance
+                        - generic [ref=e365]: "544.727"
+                      - generic [ref=e366]:
+                        - generic [ref=e367]: Cliques
+                        - generic [ref=e368]: "373"
+                      - generic [ref=e369]:
+                        - generic [ref=e370]: CTR
+                        - generic [ref=e371]: 0.07%
+                      - generic [ref=e372]:
+                        - generic [ref=e373]: CPC
+                        - generic [ref=e374]: R$ 1,69
+                      - generic [ref=e375]:
+                        - generic [ref=e376]: Gasto
+                        - generic [ref=e377]: R$ 628,88
+              - generic [ref=e378]:
+                - generic [ref=e379]:
+                  - img [ref=e381]
+                  - heading "Alwayson Entretenimento" [level=2] [ref=e385]
+                - generic [ref=e386]:
+                  - generic [ref=e387]:
+                    - generic [ref=e388]: Impressões
+                    - generic "509.272" [ref=e389]
+                  - generic [ref=e390]:
+                    - generic [ref=e391]: Alcance
+                    - generic "493.641" [ref=e392]
+                  - generic [ref=e393]:
+                    - generic [ref=e394]: Cliques
+                    - generic "555" [ref=e395]
+                  - generic [ref=e396]:
+                    - generic [ref=e397]: CTR
+                    - generic [ref=e398]: 0.11%
+                  - generic [ref=e399]:
+                    - generic [ref=e400]: Frequência
+                    - generic [ref=e401]: "1.03"
+                  - generic [ref=e402]:
+                    - generic [ref=e403]: Investimento
+                    - generic "R$ 559,07" [ref=e404]
+                - generic [ref=e405]:
+                  - heading "Anúncios (3)" [level=3] [ref=e407]
+                  - generic [ref=e408]:
+                    - generic [ref=e409]:
+                      - generic [ref=e410]:
+                        - img [ref=e412]
+                        - heading "w3_meta_cpm_alcance_iguatemi_alwayson_entretenimento_mar26-stpatricks-savethedate_imagem_ad01_03032026" [level=4] [ref=e415]
+                      - generic [ref=e416]:
+                        - generic [ref=e417]:
+                          - generic [ref=e418]: Impressões
+                          - generic [ref=e419]: "394.046"
+                        - generic [ref=e420]:
+                          - generic [ref=e421]: Alcance
+                          - generic [ref=e422]: "380.834"
+                        - generic [ref=e423]:
+                          - generic [ref=e424]: Cliques
+                          - generic [ref=e425]: "396"
+                        - generic [ref=e426]:
+                          - generic [ref=e427]: CTR
+                          - generic [ref=e428]: 0.10%
+                        - generic [ref=e429]:
+                          - generic [ref=e430]: CPC
+                          - generic [ref=e431]: R$ 1,09
+                        - generic [ref=e432]:
+                          - generic [ref=e433]: Gasto
+                          - generic [ref=e434]: R$ 433,58
+                    - generic [ref=e435]:
+                      - generic [ref=e436]:
+                        - img [ref=e438]
+                        - heading "w3_meta_cpm_alcance_iguatemi_alwayson_entretenimento_mar26-stpatricks-lineup_imagem_ad02_05032026" [level=4] [ref=e441]
+                      - generic [ref=e442]:
+                        - generic [ref=e443]:
+                          - generic [ref=e444]: Impressões
+                          - generic [ref=e445]: "115.148"
+                        - generic [ref=e446]:
+                          - generic [ref=e447]: Alcance
+                          - generic [ref=e448]: "112.729"
+                        - generic [ref=e449]:
+                          - generic [ref=e450]: Cliques
+                          - generic [ref=e451]: "159"
+                        - generic [ref=e452]:
+                          - generic [ref=e453]: CTR
+                          - generic [ref=e454]: 0.14%
+                        - generic [ref=e455]:
+                          - generic [ref=e456]: CPC
+                          - generic [ref=e457]: R$ 0,79
+                        - generic [ref=e458]:
+                          - generic [ref=e459]: Gasto
+                          - generic [ref=e460]: R$ 125,46
+                    - generic [ref=e461]:
+                      - generic [ref=e462]:
+                        - img [ref=e464]
+                        - heading "w3_meta_cpm_alcance_iguatemi_alwayson_entretenimento_mar26-stpatricks-collab-sofiasporai_reels_ad03_09032026" [level=4] [ref=e467]
+                      - generic [ref=e468]:
+                        - generic [ref=e469]:
+                          - generic [ref=e470]: Impressões
+                          - generic [ref=e471]: "78"
+                        - generic [ref=e472]:
+                          - generic [ref=e473]: Alcance
+                          - generic [ref=e474]: "78"
+                        - generic [ref=e475]:
+                          - generic [ref=e476]: Cliques
+                          - generic [ref=e477]: "0"
+                        - generic [ref=e478]:
+                          - generic [ref=e479]: CTR
+                          - generic [ref=e480]: 0.00%
+                        - generic [ref=e481]:
+                          - generic [ref=e482]: CPC
+                          - generic [ref=e483]: —
+                        - generic [ref=e484]:
+                          - generic [ref=e485]: Gasto
+                          - generic [ref=e486]: R$ 0,03
+                  - generic [ref=e487]:
+                    - generic [ref=e488]:
+                      - img [ref=e490]
+                      - heading "Insights" [level=4] [ref=e492]
+                    - paragraph [ref=e493]: "Atenção: O anúncio \"w3_meta_cpm_alcance_iguatemi_alwayson_entretenimento_mar26-stpatricks-lineup_imagem_ad02_05032026\" apresentou a retenção de atenção e atração mais eficientes (CTR de 0.14%) cobrando o menor valor em custo por clique. Porém, \"w3_meta_cpm_alcance_iguatemi_alwayson_entretenimento_mar26-stpatricks-savethedate_imagem_ad01_03032026\" recebe a maior parte das impressões globais. Se a entrega escalar \"w3_meta_cpm_alcance_iguatemi_alwayson_entretenimento_mar26-stpatricks-lineup_imagem_ad02_05032026\", os números tendem a baratear o conjunto em geral."
+              - generic [ref=e494]:
+                - generic [ref=e495]:
+                  - img [ref=e497]
+                  - heading "Poafw2026 Aon Profissionais" [level=2] [ref=e501]
+                - generic [ref=e502]:
+                  - generic [ref=e503]:
+                    - generic [ref=e504]: Impressões
+                    - generic "486.303" [ref=e505]
+                  - generic [ref=e506]:
+                    - generic [ref=e507]: Alcance
+                    - generic "478.776" [ref=e508]
+                  - generic [ref=e509]:
+                    - generic [ref=e510]: Cliques
+                    - generic "308" [ref=e511]
+                  - generic [ref=e512]:
+                    - generic [ref=e513]: CTR
+                    - generic [ref=e514]: 0.06%
+                  - generic [ref=e515]:
+                    - generic [ref=e516]: Frequência
+                    - generic [ref=e517]: "1.02"
+                  - generic [ref=e518]:
+                    - generic [ref=e519]: Investimento
+                    - generic "R$ 522,30" [ref=e520]
+                - generic [ref=e521]:
+                  - heading "Anúncios (1)" [level=3] [ref=e523]
+                  - generic [ref=e525]:
+                    - generic [ref=e526]:
+                      - img [ref=e528]
+                      - heading "w3_meta_cpm_alcance_iguatemi_poafw2026_aon_profissionais_mar26-modelo1-vemai_reels_ad01_04032026" [level=4] [ref=e531]
+                    - generic [ref=e532]:
+                      - generic [ref=e533]:
+                        - generic [ref=e534]: Impressões
+                        - generic [ref=e535]: "486.303"
+                      - generic [ref=e536]:
+                        - generic [ref=e537]: Alcance
+                        - generic [ref=e538]: "478.776"
+                      - generic [ref=e539]:
+                        - generic [ref=e540]: Cliques
+                        - generic [ref=e541]: "308"
+                      - generic [ref=e542]:
+                        - generic [ref=e543]: CTR
+                        - generic [ref=e544]: 0.06%
+                      - generic [ref=e545]:
+                        - generic [ref=e546]: CPC
+                        - generic [ref=e547]: R$ 1,70
+                      - generic [ref=e548]:
+                        - generic [ref=e549]: Gasto
+                        - generic [ref=e550]: R$ 522,30
+              - generic [ref=e551]:
+                - generic [ref=e552]:
+                  - img [ref=e554]
+                  - heading "Poafw2026 Aon Interesses" [level=2] [ref=e558]
+                - generic [ref=e559]:
+                  - generic [ref=e560]:
+                    - generic [ref=e561]: Impressões
+                    - generic "484.753" [ref=e562]
+                  - generic [ref=e563]:
+                    - generic [ref=e564]: Alcance
+                    - generic "474.211" [ref=e565]
+                  - generic [ref=e566]:
+                    - generic [ref=e567]: Cliques
+                    - generic "254" [ref=e568]
+                  - generic [ref=e569]:
+                    - generic [ref=e570]: CTR
+                    - generic [ref=e571]: 0.05%
+                  - generic [ref=e572]:
+                    - generic [ref=e573]: Frequência
+                    - generic [ref=e574]: "1.02"
+                  - generic [ref=e575]:
+                    - generic [ref=e576]: Investimento
+                    - generic "R$ 520,52" [ref=e577]
+                - generic [ref=e578]:
+                  - heading "Anúncios (1)" [level=3] [ref=e580]
+                  - generic [ref=e582]:
+                    - generic [ref=e583]:
+                      - img [ref=e585]
+                      - heading "w3_meta_cpm_alcance_iguatemi_poafw2026_aon_interesses_mar26-modelo1-vemai_reels_ad01_04032026" [level=4] [ref=e588]
+                    - generic [ref=e589]:
+                      - generic [ref=e590]:
+                        - generic [ref=e591]: Impressões
+                        - generic [ref=e592]: "484.753"
+                      - generic [ref=e593]:
+                        - generic [ref=e594]: Alcance
+                        - generic [ref=e595]: "474.211"
+                      - generic [ref=e596]:
+                        - generic [ref=e597]: Cliques
+                        - generic [ref=e598]: "254"
+                      - generic [ref=e599]:
+                        - generic [ref=e600]: CTR
+                        - generic [ref=e601]: 0.05%
+                      - generic [ref=e602]:
+                        - generic [ref=e603]: CPC
+                        - generic [ref=e604]: R$ 2,05
+                      - generic [ref=e605]:
+                        - generic [ref=e606]: Gasto
+                        - generic [ref=e607]: R$ 520,52
+              - generic [ref=e608]:
+                - generic [ref=e609]:
+                  - img [ref=e611]
+                  - heading "Alwayson Moda" [level=2] [ref=e615]
+                - generic [ref=e616]:
+                  - generic [ref=e617]:
+                    - generic [ref=e618]: Impressões
+                    - generic "456.096" [ref=e619]
+                  - generic [ref=e620]:
+                    - generic [ref=e621]: Alcance
+                    - generic "444.459" [ref=e622]
+                  - generic [ref=e623]:
+                    - generic [ref=e624]: Cliques
+                    - generic "250" [ref=e625]
+                  - generic [ref=e626]:
+                    - generic [ref=e627]: CTR
+                    - generic [ref=e628]: 0.05%
+                  - generic [ref=e629]:
+                    - generic [ref=e630]: Frequência
+                    - generic [ref=e631]: "1.03"
+                  - generic [ref=e632]:
+                    - generic [ref=e633]: Investimento
+                    - generic "R$ 527,76" [ref=e634]
+                - generic [ref=e635]:
+                  - heading "Anúncios (3)" [level=3] [ref=e637]
+                  - generic [ref=e638]:
+                    - generic [ref=e639]:
+                      - generic [ref=e640]:
+                        - img [ref=e642]
+                        - heading "w3_meta_cpm_alcance_iguatemi_alwayson_moda_fev26-stylist-dicas_reels_ad03_26022026" [level=4] [ref=e645]
+                      - generic [ref=e646]:
+                        - generic [ref=e647]:
+                          - generic [ref=e648]: Impressões
+                          - generic [ref=e649]: "324.108"
+                        - generic [ref=e650]:
+                          - generic [ref=e651]: Alcance
+                          - generic [ref=e652]: "314.047"
+                        - generic [ref=e653]:
+                          - generic [ref=e654]: Cliques
+                          - generic [ref=e655]: "177"
+                        - generic [ref=e656]:
+                          - generic [ref=e657]: CTR
+                          - generic [ref=e658]: 0.05%
+                        - generic [ref=e659]:
+                          - generic [ref=e660]: CPC
+                          - generic [ref=e661]: R$ 2,17
+                        - generic [ref=e662]:
+                          - generic [ref=e663]: Gasto
+                          - generic [ref=e664]: R$ 383,58
+                    - generic [ref=e665]:
+                      - generic [ref=e666]:
+                        - img [ref=e668]
+                        - heading "w3_meta_cpm_alcance_iguatemi_alwayson_moda_mar26-novascolecoes_reels_ad05_02032026" [level=4] [ref=e671]
+                      - generic [ref=e672]:
+                        - generic [ref=e673]:
+                          - generic [ref=e674]: Impressões
+                          - generic [ref=e675]: "117.123"
+                        - generic [ref=e676]:
+                          - generic [ref=e677]: Alcance
+                          - generic [ref=e678]: "115.860"
+                        - generic [ref=e679]:
+                          - generic [ref=e680]: Cliques
+                          - generic [ref=e681]: "60"
+                        - generic [ref=e682]:
+                          - generic [ref=e683]: CTR
+                          - generic [ref=e684]: 0.05%
+                        - generic [ref=e685]:
+                          - generic [ref=e686]: CPC
+                          - generic [ref=e687]: R$ 2,12
+                        - generic [ref=e688]:
+                          - generic [ref=e689]: Gasto
+                          - generic [ref=e690]: R$ 127,12
+                    - generic [ref=e691]:
+                      - generic [ref=e692]:
+                        - img [ref=e694]
+                        - heading "w3_meta_cpm_alcance_iguatemi_alwayson_moda_fev26-collab-lauralarreborges-modany_reels_ad04_27062026" [level=4] [ref=e697]
+                      - generic [ref=e698]:
+                        - generic [ref=e699]:
+                          - generic [ref=e700]: Impressões
+                          - generic [ref=e701]: "14.865"
+                        - generic [ref=e702]:
+                          - generic [ref=e703]: Alcance
+                          - generic [ref=e704]: "14.552"
+                        - generic [ref=e705]:
+                          - generic [ref=e706]: Cliques
+                          - generic [ref=e707]: "13"
+                        - generic [ref=e708]:
+                          - generic [ref=e709]: CTR
+                          - generic [ref=e710]: 0.09%
+                        - generic [ref=e711]:
+                          - generic [ref=e712]: CPC
+                          - generic [ref=e713]: R$ 1,31
+                        - generic [ref=e714]:
+                          - generic [ref=e715]: Gasto
+                          - generic [ref=e716]: R$ 17,06
+                  - generic [ref=e717]:
+                    - generic [ref=e718]:
+                      - img [ref=e720]
+                      - heading "Insights" [level=4] [ref=e722]
+                    - paragraph [ref=e723]: "Atenção: O anúncio \"w3_meta_cpm_alcance_iguatemi_alwayson_moda_fev26-collab-lauralarreborges-modany_reels_ad04_27062026\" apresentou a retenção de atenção e atração mais eficientes (CTR de 0.09%) cobrando o menor valor em custo por clique. Porém, \"w3_meta_cpm_alcance_iguatemi_alwayson_moda_fev26-stylist-dicas_reels_ad03_26022026\" recebe a maior parte das impressões globais. Se a entrega escalar \"w3_meta_cpm_alcance_iguatemi_alwayson_moda_fev26-collab-lauralarreborges-modany_reels_ad04_27062026\", os números tendem a baratear o conjunto em geral."
+              - generic [ref=e724]:
+                - generic [ref=e725]:
+                  - img [ref=e727]
+                  - heading "Alwayson Causas" [level=2] [ref=e731]
+                - generic [ref=e732]:
+                  - generic [ref=e733]:
+                    - generic [ref=e734]: Impressões
+                    - generic "160.364" [ref=e735]
+                  - generic [ref=e736]:
+                    - generic [ref=e737]: Alcance
+                    - generic "152.669" [ref=e738]
+                  - generic [ref=e739]:
+                    - generic [ref=e740]: Cliques
+                    - generic "58" [ref=e741]
+                  - generic [ref=e742]:
+                    - generic [ref=e743]: CTR
+                    - generic [ref=e744]: 0.04%
+                  - generic [ref=e745]:
+                    - generic [ref=e746]: Frequência
+                    - generic [ref=e747]: "1.05"
+                  - generic [ref=e748]:
+                    - generic [ref=e749]: Investimento
+                    - generic "R$ 182,96" [ref=e750]
+                - generic [ref=e751]:
+                  - heading "Anúncios (1)" [level=3] [ref=e753]
+                  - generic [ref=e755]:
+                    - generic [ref=e756]:
+                      - img [ref=e758]
+                      - heading "w3_meta_cpm_alcance_iguatemi_alwayson_causas_mar26-vitrinepet-3e-convite_reels_ad01_09032026" [level=4] [ref=e761]
+                    - generic [ref=e762]:
+                      - generic [ref=e763]:
+                        - generic [ref=e764]: Impressões
+                        - generic [ref=e765]: "160.364"
+                      - generic [ref=e766]:
+                        - generic [ref=e767]: Alcance
+                        - generic [ref=e768]: "152.669"
+                      - generic [ref=e769]:
+                        - generic [ref=e770]: Cliques
+                        - generic [ref=e771]: "58"
+                      - generic [ref=e772]:
+                        - generic [ref=e773]: CTR
+                        - generic [ref=e774]: 0.04%
+                      - generic [ref=e775]:
+                        - generic [ref=e776]: CPC
+                        - generic [ref=e777]: R$ 3,15
+                      - generic [ref=e778]:
+                        - generic [ref=e779]: Gasto
+                        - generic [ref=e780]: R$ 182,96
+  - button "IguatemIA — Insights com IA" [ref=e781]:
+    - img [ref=e782]
+  - generic:
+    - generic:
+      - generic:
+        - img
+      - generic:
+        - heading "IguatemIA" [level=3]
+        - paragraph: Insights inteligentes sobre seus dados
+    - generic:
+      - generic:
+        - generic:
+          - img
+        - generic:
+          - paragraph: Olá! Sou a IguatemIA
+          - paragraph: Pergunte qualquer coisa sobre suas campanhas. Tenho acesso aos seus dados em tempo real.
+        - generic:
+          - button "Qual campanha está performando melhor?"
+          - button "Analise meu CPM nas últimas semanas"
+          - button "Sugestões para otimizar meu orçamento"
+    - generic:
+      - generic:
+        - textbox "Pergunte sobre suas campanhas..."
+        - button [disabled]:
+          - img
+      - paragraph: IguatemIA · Powered by Gemini
+  - alert [ref=e785]
