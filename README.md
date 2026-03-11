@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pulseboard
 
-## Getting Started
+Dashboard mock de BI para mídia criado como projeto de portfólio. A aplicação lê uma planilha do Google Sheets como fonte única de dados, monta a visão geral da campanha e abre uma aba de análise de ad sets com preview criativo.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 + TypeScript
+- Tailwind CSS
+- Recharts
+- Google Sheets API
+
+## O que o projeto mostra
+
+- KPIs de mídia com comparação vs período anterior
+- Filtros globais por período, canal, campanha, objetivo e etapa do funil
+- Insights automáticos explicáveis com evidência e recomendação
+- Matriz de correlação, scatter plots e tendência com média móvel
+- Leitura sazonal por dia da semana e por mês
+- Cards de ad set com miniatura derivada da coluna `Creative Image URL` ou, na ausência dela, da coluna `Preview`
+- Página `/case` com racional do projeto para apresentação em portfólio
+
+## Rodando localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verificação
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Google Sheets como base
 
-To learn more about Next.js, take a look at the following resources:
+O dashboard usa uma aba do Google Sheets como fonte da visão de mídia e da análise de ad sets.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Crie uma service account no Google Cloud com acesso de leitura ao Sheets.
+2. Compartilhe a planilha com o e-mail da service account.
+3. Copie `.env.example` para `.env.local`.
+4. Preencha os campos de credencial e o range da aba.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Cabeçalhos esperados na planilha:
 
-## Deploy on Vercel
+```text
+Date | Ad name | Cost | Reach | Frequency | Impressions | CPM (cost per 1000 impressions) | Link clicks | CTR (link click-through rate) | CPC (cost per link click) | ThruPlay actions | Cost per ThruPlay | Preview | Creative Image URL
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O range padrão é `Página1!A1:Z5000`. Se a coluna `Creative Image URL` estiver preenchida com a URL direta do asset, o dashboard usa essa imagem. Se não estiver, ele tenta resolver a miniatura a partir da coluna `Preview`.

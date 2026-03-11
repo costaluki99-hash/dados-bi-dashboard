@@ -1,0 +1,65 @@
+- generic [ref=e4]:
+  - generic [ref=e9]:
+    - generic [ref=e15]:
+      - img "Símbolo da Meta" [ref=e20]
+      - generic [ref=e30]:
+        - generic [ref=e35]:
+          - text: Comece a usar as
+          - generic [ref=e36]: ferramentas corporativas da Meta
+        - generic [ref=e40]: Ao fazer login, você pode navegar para todas as ferramentas para empresas, como o Gerenciador de Anúncios, o Meta Business Suite, o Gerenciador de Comércio e muitas outras. Elas ajudam você a se conectar com os clientes e ter resultados comerciais melhores.
+        - generic [ref=e44]: "Nossas ferramentas corporativas podem ajudar você a:"
+        - list [ref=e50]:
+          - listitem [ref=e51]:
+            - generic [ref=e52]: •
+            - generic [ref=e53]: Divulgar sua empresa para aumentar o reconhecimento da marca
+          - listitem [ref=e54]:
+            - generic [ref=e55]: •
+            - generic [ref=e56]: Atrair novos clientes, aumentar a base de clientes e cultivar relacionamentos com eles
+          - listitem [ref=e57]:
+            - generic [ref=e58]: •
+            - generic [ref=e59]: Alcançar novos públicos e aumentar as vendas online
+    - generic [ref=e65]:
+      - generic [ref=e68]: Entrar nas ferramentas da Meta para empresas
+      - button "Entrar com o Facebook" [ref=e71] [cursor=pointer]:
+        - generic [ref=e72]:
+          - img [ref=e74]
+          - generic [ref=e77]: Entrar com o Facebook
+      - button "Criar nova conta" [ref=e80] [cursor=pointer]:
+        - generic [ref=e83]: Criar nova conta
+      - separator [ref=e85]
+      - button "Entrar com uma conta gerenciada da Meta" [ref=e88] [cursor=pointer]:
+        - generic [ref=e91]: Entrar com uma conta gerenciada da Meta
+      - img "Logotipo da Meta" [ref=e93]
+  - generic [ref=e104]:
+    - link "© 2026 Meta" [ref=e106] [cursor=pointer]:
+      - /url: https://www.facebook.com/
+    - generic [ref=e112]:
+      - generic [ref=e113]:
+        - link "Sobre" [ref=e114] [cursor=pointer]:
+          - /url: https://www.meta.com/about/
+        - link "Desenvolvedores" [ref=e115] [cursor=pointer]:
+          - /url: https://developers.meta.com/
+        - link "Carreiras" [ref=e116] [cursor=pointer]:
+          - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.metacareers.com%2F&h=AT541z-4rB1lCDpg4PopS9u4LScfX75eqoXcqI4OElqb0QMufIM2sPzXqilNK1ORIPlkekuqc-2SYXDD5odQ5bBJQdI_bSzXzuC1I7AFAMA9bBy3TpR3KR_moZLtLrrNL6IN7-E29rcddZCZE65th8eUVqALDhQSoTIqVLgtBLY
+        - link "Privacidade" [ref=e117] [cursor=pointer]:
+          - /url: https://www.facebook.com/privacy/explanation
+        - link "Cookies" [ref=e118] [cursor=pointer]:
+          - /url: https://www.facebook.com/help/cookies
+        - link "Termos" [ref=e119] [cursor=pointer]:
+          - /url: https://www.facebook.com/policies/
+        - link "Central de Ajuda" [ref=e120] [cursor=pointer]:
+          - /url: https://www.facebook.com/business/help/
+      - generic [ref=e121]:
+        - link "Português (Brasil)" [ref=e122] [cursor=pointer]:
+          - /url: https://business.facebook.com/business/loginpage/new/?next=https%3A%2F%2Fbusiness.facebook.com%2Fads%2Fexperience%2Fconfirmation%2F%3Fis_responsive%3D0%26encrypted_experience_id%3DQ8DfBAJFPvR-nwI8RkPIn2QQreYS7kRX0YWj_-fhs4HN9LDrid6SCKmNnYMKW6akyKKcbj1idZZAui2kgA&login_options%5B0%5D=FB&login_options%5B1%5D=SSO&config_ref=biz_login_tool_flavor_default
+        - link "English (US)" [ref=e123] [cursor=pointer]:
+          - /url: https://business.facebook.com/business/loginpage/new/?next=https%3A%2F%2Fbusiness.facebook.com%2Fads%2Fexperience%2Fconfirmation%2F%3Fis_responsive%3D0%26encrypted_experience_id%3DQ8DfBAJFPvR-nwI8RkPIn2QQreYS7kRX0YWj_-fhs4HN9LDrid6SCKmNnYMKW6akyKKcbj1idZZAui2kgA&login_options%5B0%5D=FB&login_options%5B1%5D=SSO&config_ref=biz_login_tool_flavor_default
+        - link "English (UK)" [ref=e124] [cursor=pointer]:
+          - /url: https://business.facebook.com/business/loginpage/new/?next=https%3A%2F%2Fbusiness.facebook.com%2Fads%2Fexperience%2Fconfirmation%2F%3Fis_responsive%3D0%26encrypted_experience_id%3DQ8DfBAJFPvR-nwI8RkPIn2QQreYS7kRX0YWj_-fhs4HN9LDrid6SCKmNnYMKW6akyKKcbj1idZZAui2kgA&login_options%5B0%5D=FB&login_options%5B1%5D=SSO&config_ref=biz_login_tool_flavor_default
+        - link "Español" [ref=e125] [cursor=pointer]:
+          - /url: https://business.facebook.com/business/loginpage/new/?next=https%3A%2F%2Fbusiness.facebook.com%2Fads%2Fexperience%2Fconfirmation%2F%3Fis_responsive%3D0%26encrypted_experience_id%3DQ8DfBAJFPvR-nwI8RkPIn2QQreYS7kRX0YWj_-fhs4HN9LDrid6SCKmNnYMKW6akyKKcbj1idZZAui2kgA&login_options%5B0%5D=FB&login_options%5B1%5D=SSO&config_ref=biz_login_tool_flavor_default
+        - link "Français (France)" [ref=e126] [cursor=pointer]:
+          - /url: https://business.facebook.com/business/loginpage/new/?next=https%3A%2F%2Fbusiness.facebook.com%2Fads%2Fexperience%2Fconfirmation%2F%3Fis_responsive%3D0%26encrypted_experience_id%3DQ8DfBAJFPvR-nwI8RkPIn2QQreYS7kRX0YWj_-fhs4HN9LDrid6SCKmNnYMKW6akyKKcbj1idZZAui2kgA&login_options%5B0%5D=FB&login_options%5B1%5D=SSO&config_ref=biz_login_tool_flavor_default
+        - link "Español (España)" [ref=e127] [cursor=pointer]:
+          - /url: https://business.facebook.com/business/loginpage/new/?next=https%3A%2F%2Fbusiness.facebook.com%2Fads%2Fexperience%2Fconfirmation%2F%3Fis_responsive%3D0%26encrypted_experience_id%3DQ8DfBAJFPvR-nwI8RkPIn2QQreYS7kRX0YWj_-fhs4HN9LDrid6SCKmNnYMKW6akyKKcbj1idZZAui2kgA&login_options%5B0%5D=FB&login_options%5B1%5D=SSO&config_ref=biz_login_tool_flavor_default
+        - button "Mais idiomas" [ref=e128] [cursor=pointer]: Mais idiomas
