@@ -824,7 +824,6 @@ function buildSeasonality(records: CampaignRecord[]): SeasonalitySnapshot {
 function buildInsights(
   currentRecords: CampaignRecord[],
   previousRecords: CampaignRecord[],
-  channelBreakdown: ChannelBreakdown[],
   seasonality: SeasonalitySnapshot,
 ) {
   const current = aggregate(currentRecords);
@@ -877,22 +876,6 @@ function buildInsights(
       recommendation:
         "Usar essa campanha como referência para expansão de criativos e replicação de estrutura.",
       affectedScope: topCampaignLabel,
-    });
-  }
-
-  const dominantChannel = channelBreakdown[0];
-  if (dominantChannel) {
-    insights.push({
-      id: "channel-reading",
-      title: `${dominantChannel.channel} concentra a entrega da conta`,
-      severity: "Baixa",
-      type: "Mix",
-      summary:
-        "O mix atual está concentrado em uma única frente de mídia no recorte filtrado.",
-      evidence: `${dominantChannel.channel} soma ${round(dominantChannel.spend)} de investimento com CTR ${dominantChannel.ctr}%.`,
-      recommendation:
-        "Usar a leitura por campanha e ad set para priorização, já que o canal é concentrado.",
-      affectedScope: dominantChannel.channel,
     });
   }
 
@@ -972,7 +955,7 @@ export function buildDashboardState(
     trendSeries: buildTrendSeries(filtered),
     channelBreakdown,
     campaignRanking: buildCampaignRanking(filtered),
-    insights: buildInsights(filtered, previous, channelBreakdown, seasonality),
+    insights: buildInsights(filtered, previous, seasonality),
     correlationMatrix: buildCorrelationMatrix(filtered),
     scatterSeries: buildScatterSeries(filtered),
     seasonality,

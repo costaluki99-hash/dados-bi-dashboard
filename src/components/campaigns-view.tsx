@@ -409,7 +409,7 @@ export function CampaignsView({ records }: { records: CampaignRecord[] }) {
                         } else if (bestCtr.adName === cheapestCpc.adName) {
                           return `Atenção: O anúncio "${bestCtr.adName}" apresentou a retenção de atenção e atração mais eficientes (CTR de ${ctrValue}%) cobrando o menor valor em custo por clique. Porém, "${topImp.adName}" recebe a maior parte das impressões globais. Se a entrega escalar "${bestCtr.adName}", os números tendem a baratear o conjunto em geral.`;
                         } else if (topImp.adName !== bestCtr.adName) {
-                          return `Há grande fragmentação entre suas peças. O Meta Ads prioriza a entrega pesada para "${topImp.adName}", no entanto o magnetismo do texto/imagem no anúncio "${bestCtr.adName}" gerou um engajamento superior no índice de cliques (${ctrValue}%). É válido acompanhar e considerar forçar a verba nas pontas com CTR de atração maior.`;
+                          return `Há grande fragmentação entre suas peças. "${topImp.adName}" concentra hoje o maior volume de impressões, mas "${bestCtr.adName}" gerou um engajamento superior no índice de cliques (${ctrValue}%). Vale acompanhar essa diferença e considerar priorização de verba nas peças com maior poder de atração.`;
                         } else {
                           return `O comportamento desta campanha está distribuído: "${topImp.adName}" tem volume escalável na base fria, mas os resultados financeiros da entrada do lead estão fragmentados em outras peças menores. É ideal acompanhar a variação que manteve menor CPC para mitigar desperdícios de tráfego.`;
                         }

@@ -177,6 +177,30 @@ function formatCampaignRankingMetricValue(
   return number.format(value);
 }
 
+function getCampaignRankingPercentValue(
+  metric: CampaignRankingMetricKey,
+  campaign: DashboardState["campaignRanking"][number],
+  campaigns: DashboardState["campaignRanking"],
+) {
+  const metricValue = getCampaignRankingMetricValue(campaign, metric);
+
+  if (metric === "impressions" || metric === "clicks" || metric === "spend") {
+    const totalMetricValue = campaigns.reduce(
+      (sum, item) => sum + getCampaignRankingMetricValue(item, metric),
+      0,
+    );
+
+    return totalMetricValue > 0 ? (metricValue / totalMetricValue) * 100 : 0;
+  }
+
+  const maxMetricValue = Math.max(
+    campaigns[0] ? getCampaignRankingMetricValue(campaigns[0], metric) : 0,
+    1,
+  );
+
+  return (metricValue / maxMetricValue) * 100;
+}
+
 /* ───────────────────────── helpers ─────────────────────── */
 
 function getPreviewThumbnailUrl(previewUrl: string) {
@@ -588,23 +612,14 @@ function PerformanceView({
     campaignRankingMetricOptions.find(
       (option) => option.key === campaignRankingMetric,
     ) ?? campaignRankingMetricOptions[0];
-  const campaignRankingData = state.campaignRanking
+  const campaignRankingSortedData = state.campaignRanking
     .slice()
     .sort(
       (left, right) =>
         getCampaignRankingMetricValue(right, campaignRankingMetric) -
         getCampaignRankingMetricValue(left, campaignRankingMetric),
-    )
-    .slice(0, 6);
-  const campaignRankingMaxValue = Math.max(
-    campaignRankingData[0]
-      ? getCampaignRankingMetricValue(
-          campaignRankingData[0],
-          campaignRankingMetric,
-        )
-      : 0,
-    1,
-  );
+    );
+  const campaignRankingData = campaignRankingSortedData.slice(0, 6);
   const hasLeftAxisMetrics = activeChartMetricOptions.some(
     (option) => option.yAxisId === "left",
   );
@@ -905,8 +920,11 @@ function PerformanceView({
                   campaign,
                   campaignRankingMetric,
                 );
-                const percentVal =
-                  (metricValue / campaignRankingMaxValue) * 100;
+                const percentVal = getCampaignRankingPercentValue(
+                  campaignRankingMetric,
+                  campaign,
+                  campaignRankingSortedData,
+                );
                 const colors = [
                   "bg-orange-500",
                   "bg-orange-400",
